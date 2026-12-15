@@ -68,10 +68,6 @@
   .footer-main .f-socials a:hover{transform:translateY(-2px)}
   .footer-main .f-socials a svg{width:32px;height:32px;display:block;flex-shrink:0}
   .footer-bottom{background:#2A5A3A;color:#fff;text-align:center;padding:14px 4%;font-size:12px}
-  .add-work-wrap{text-align:center;padding:0 4% 14px}
-  .add-work-btn{display:inline-block;background:#1E3A2B;color:#fff;border:none;padding:12px 28px;border-radius:50px;font-weight:800;font-size:14px;cursor:pointer}
-  .add-work-btn:hover{background:#1E7A3A}
-  .add-hint{font-size:12px;color:#777;margin-top:8px}
   .gallery{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .gallery img,.gallery video{width:82px;height:62px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid #eee}
   .gallery img.active,.gallery video.active{border-color:#E8C15A}
@@ -120,10 +116,6 @@
   <button onclick="filterWorks('live',this)">Live</button>
   <button onclick="filterWorks('sample',this)">Sample</button>
   <button onclick="filterWorks('uncompleted',this)">Uncompleted</button>
-</div>
-<div class="add-work-wrap">
-  <button class="add-work-btn" onclick="openAddWork()">+ Add New Work</button>
-  <p class="add-hint">For you only sir — add work without code. Visitors will see the work, not this button's form.</p>
 </div>
 <div class="works-wrap">
   <div class="works-grid" id="worksGrid">
@@ -223,7 +215,7 @@
       <a href="#" target="_blank" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#000"/><path d="M15.5 6.2c.3-1 .9-1.9 1.8-2.4v2.9c-.6-.1-1.2-.3-1.8-.5zM14 5.5v8.3c0 1.7-1.3 2.9-2.9 2.9-1.6 0-2.9-1.2-2.9-2.8 0-1.6 1.3-2.9 2.9-2.9.2 0 .4 0 .6.1v2.6c-.2-.1-.4-.2-.6-.2-.4 0-.7.3-.7.7s.3.7.7.7c.4 0 .8-.3.8-.8V3.6h2.1c.1 1.1.6 2.1 1.4 2.8-.4-.2-.9-.4-1.4-.9z" fill="#fff"/></svg></a>
     </div></div>
   </div>
-  <div class="footer-bottom">© 2026 OBANIFAA. All rights reserved. &nbsp; • &nbsp; Lagos, Nigeria &nbsp; • &nbsp; obamoment@gmail.com &nbsp; • &nbsp;2348156522504</div>
+  <div class="footer-bottom"><span id="secretCopy" style="cursor:pointer;">©</span> 2026 OBANIFAA. All rights reserved. &nbsp; • &nbsp; Lagos, Nigeria &nbsp; • &nbsp; obamoment@gmail.com &nbsp; • &nbsp;2348156522504</div>
 </footer>
 <script>
 function filterWorks(type, btn){
@@ -339,6 +331,12 @@ function loadSavedWorks(){
   }catch(err){}
 }
 loadSavedWorks();
+// SECRET - Only © in footer opens Add Work with PIN
+document.getElementById('secretCopy').addEventListener('click', function(){
+  var pin = prompt('Enter PIN:');
+  if(pin === '7800'){ openAddWork(); }
+  else if(pin !== null){ alert('Wrong PIN'); }
+});
 </script>
 </body>
 </html>
