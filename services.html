@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Services - OBANIFAA</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, Helvetica, sans-serif}
+  body{background:#F8F6EF;color:#111}
+  a{text-decoration:none}
+  header{position:relative;top:auto;left:auto;width:100%;display:flex;align-items:center;justify-content:space-between;padding:16px 4%;z-index:10;background:linear-gradient(to bottom, #8F8F8F, #CFCFCF)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:64px;height:64px;object-fit:contain}
+  .brand span{color:#fff;font-size:28px;font-weight:900;letter-spacing:1px}
+  .socials{display:flex;gap:12px;align-items:center}
+  .socials a{width:36px;height:36px;background:transparent;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .socials a svg{width:26px;height:26px;display:block}
+  nav{display:flex;gap:28px}
+  nav a{color:#fff;font-size:16px;font-weight:600}
+  nav a:hover, nav a.active{color:#E8C15A}
+  .page-hero{background:#F8F6EF;padding:50px 4% 50px;max-width:1250px;margin:0 auto}
+  .hero-grid{display:flex;gap:90px;align-items:flex-start;justify-content:space-between}
+  .hero-left{flex:1.35}
+  .hero-left h1{font-family:"Times New Roman", Georgia, serif;font-size:72px;line-height:0.95;font-weight:700;letter-spacing:-1.5px;color:#111}
+  .hero-right{flex:1;padding-top:110px;margin-left:30px;max-width:460px}
+  .hero-right p{font-family:"Times New Roman", Georgia, serif;font-size:19px;line-height:1.55;color:#333}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:48px;padding-top:22px;border-top:1px solid #ddd;font-family:"Times New Roman", Georgia, serif;font-size:12px;letter-spacing:2px;font-weight:700;color:#111}
+  .btn{display:inline-block;background:linear-gradient(#F2D67C,#D4A82A);color:#111;padding:14px 34px;border-radius:50px;font-size:16px;font-weight:800;margin-top:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .intro{padding:20px 4% 10px;text-align:center;max-width:820px;margin:0 auto}
+  .intro h2{font-family:"Times New Roman", Georgia, serif;color:#1E3A2B;font-size:34px;font-weight:700}
+  .intro p{font-family:"Monospace", Georgia serif;font-size:15px;line-height:1.7;color:#555;margin-top:10px}
+  .service-detail{padding:42px 4%;max-width:1150px;margin:0 auto;display:flex;gap:40px;align-items:center}
+  .service-detail.reverse{flex-direction:row-reverse}
+  .service-detail:nth-child(even){background:#FFF8E1}
+  .detail-images{flex:1;position:relative}
+  .detail-images .main-img{width:100%;height:340px;object-fit:cover;border-radius:16px;display:block;background:#eee}
+  .detail-images .small-img{width:55%;height:150px;object-fit:cover;border-radius:12px;border:4px solid #fff;position:absolute;right:-10px;bottom:-18px;box-shadow:0 10px 25px rgba(0,0,0,.2);background:#ddd}
+  .detail-text{flex:1;text-align:left}
+  .detail-text .num{color:#C19A2E;font-weight:900;letter-spacing:3px;font-size:13px}
+  .detail-text h2{font-family:"Times New Roman", Georgia, serif;font-size:34px;line-height:1.1;color:#1E3A2B;margin:10px 0 12px}
+  .detail-text p{font-size:15px;line-height:1.7;color:#555;margin-bottom:10px}
+  .detail-text ul{list-style:none;margin:14px 0 18px;display:flex;flex-direction:column;gap:9px}
+  .detail-text ul li{font-size:14px;line-height:1.5;color:#333;padding-left:26px;position:relative}
+  .detail-text ul li::before{content:"✓";position:absolute;left:0;top:0;width:19px;height:19px;border-radius:50%;background:#1E3A2B;color:#E8C15A;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900}
+  .detail-text .tag{display:inline-block;background:#FFF8E1;border:1px solid #E8C15A;color:#8A6A00;font-size:11px;font-weight:800;letter-spacing:1px;padding:6px 12px;border-radius:50px;margin-bottom:12px}
+  .mini-btn{display:inline-block;background:#1E3A2B;color:#fff;padding:12px 26px;border-radius:50px;font-size:14px;font-weight:800;cursor:pointer;border:none}
+  .cta{background:#1E3A2B;color:#fff;text-align:center;padding:44px 4% 30px}
+  .cta h2{font-family:"Times New Roman", Georgia, serif;font-size:34px;font-weight:700}
+  .cta p{font-size:14px;color:#ddd;margin:8px 0 20px}
+  .footer-main{background:#1E3A2B;color:#fff;display:flex;gap:30px;max-width:1100px;margin:0 auto;padding:20px 4% 30px;text-align:left}
+  .footer-main>div{flex:1}
+  .footer-main .f-brand b{font-size:30px;color:#E8C15A;letter-spacing:1px}
+  .footer-main .f-brand p{font-size:13px;line-height:1.6;color:#ddd;margin-top:8px;max-width:260px}
+  .footer-main h4{color:#E8C15A;font-size:16px;margin-bottom:12px}
+  .footer-main a{color:#fff;text-decoration:none;font-size:14px;line-height:2}
+  .footer-main a:hover{color:#E8C15A}
+  .explore-list{list-style:none;display:flex;flex-direction:column;gap:2px}
+  .explore-list li a{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-size:14px;line-height:2}
+  .explore-list li a:hover{color:#E8C15A}
+  .explore-list li a::before{content:"•";color:#E8C15A;font-size:18px;line-height:1}
+  .footer-main .f-socials{display:flex;flex-direction:column;gap:14px;margin-top:4px;align-items:flex-start}
+  .footer-main .f-socials a{display:flex;align-items:center;justify-content:center;width:34px;height:34px;background:transparent;color:#fff;text-decoration:none;line-height:1}
+  .footer-main .f-socials a:hover{transform:translateY(-2px)}
+  .footer-main .f-socials a svg{width:32px;height:32px;display:block;flex-shrink:0}
+  .footer-bottom{background:#2A5A3A;color:#fff;text-align:center;padding:14px 4%;font-size:12px}
+  .form-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.65);z-index:200;align-items:flex-start;justify-content:center;padding:20px 12px;overflow-y:auto}
+  .form-modal.open{display:flex}
+  .form-box{background:#FFFDF5;width:100%;max-width:560px;border-radius:18px;padding:26px 24px 24px;box-shadow:0 20px 50px rgba(0,0,0,.3);margin:auto;position:relative}
+  .form-box .close-form{position:absolute;top:12px;right:12px;background:#111;color:#fff;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1}
+  .form-box .form-tag{display:inline-block;background:#FFF8E1;border:1px solid #E8C15A;color:#8A6A00;font-size:11px;font-weight:800;letter-spacing:1px;padding:6px 12px;border-radius:50px;margin-bottom:10px}
+  .form-box h2{font-family:"Times New Roman", Georgia, serif;font-size:26px;line-height:1.1;color:#1E3A2B;margin-bottom:6px;padding-right:30px}
+  .form-box .form-sub{font-size:13px;color:#666;line-height:1.6;margin-bottom:18px}
+  .form-box .frow{display:flex;gap:12px}
+  .form-box .field{flex:1;margin-bottom:13px}
+  .form-box label{display:block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#333;margin-bottom:6px}
+  .form-box input,.form-box select,.form-box textarea{width:100%;padding:12px 13px;border:1px solid #ddd;border-radius:10px;font-size:14px;background:#fff;outline:none;font-family:Arial, Helvetica, sans-serif}
+  .form-box input:focus,.form-box select:focus,.form-box textarea:focus{border-color:#1E3A2B}
+  .form-box textarea{height:90px;resize:vertical;line-height:1.5}
+  .form-box .form-group{display:none}
+  .form-box .form-group.active{display:block}
+  .form-box .send-btn{width:100%;background:#1E7A3A;color:#fff;border:none;cursor:pointer;padding:14px;border-radius:50px;font-size:15px;font-weight:800;margin-top:4px}
+  .form-box .send-btn:hover{background:#1E3A2B}
+  .form-box .form-note{font-size:12px;color:#777;line-height:1.5;text-align:center;margin-top:10px}
+  @media(max-width:768px){
+    header{flex-wrap:wrap;justify-content:center;gap:10px;padding:12px 4%}
+    .brand{width:100%;justify-content:center}
+    .brand img{width:52px;height:52px}
+    .brand span{font-size:22px}
+    nav{order:3;width:100%;justify-content:center;flex-wrap:wrap;gap:14px}
+    nav a{font-size:14px}
+    .page-hero{padding:30px 5% 30px}
+    .hero-grid{flex-direction:column;gap:20px}
+    .hero-left h1{font-size:46px;letter-spacing:-1px}
+    .hero-right{padding-top:0;margin-left:0}
+    .hero-right p{font-size:17px}
+    .hero-meta{gap:14px;font-size:11px}
+    .service-detail,.service-detail.reverse{flex-direction:column;gap:28px;padding:32px 4%}
+    .detail-images{width:100%}
+    .detail-images .main-img{height:240px}
+    .detail-images .small-img{height:110px}
+    .detail-text h2{font-size:26px}
+    .footer-main{flex-direction:column;text-align:center}
+    .footer-main .f-brand p{margin:8px auto 0}
+    .explore-list{max-width:200px;margin:0 auto;text-align:left}
+    .footer-main .f-socials{max-width:200px;margin:0 auto;align-items:center}
+    .form-box{padding:22px 18px 20px}
+    .form-box .frow{flex-direction:column;gap:0}
+    .form-box h2{font-size:23px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="logo.jpg" alt="OBANIFAA Logo"><span>OBANIFAA</span></a>
+  <div class="socials">
+    <a href="https://www.instagram.com/obanifaa/" target="_blank" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><defs><linearGradient id="igGradTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F58529"/><stop offset=".5" stop-color="#DD2A7B"/><stop offset="1" stop-color="#8134AF"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" fill="url(#igGradTop)"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg></a>
+    <a href="https://web.facebook.com/profile.php?id=61597462011117" target="_blank" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M13.5 21v-7h2.3l.4-2.8h-2.7V9.4c0-.8.3-1.4 1.5-1.4h1.3V5.5c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v2.3H8v2.8h2.4v7h3.1z" fill="#fff"/></svg></a>
+    <a href="https://www.linkedin.com/in/olayinka-oladapo-35a79743/" target="_blank" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="#0A66C2"/><rect x="6" y="9.5" width="2.8" height="8" fill="#fff"/><circle cx="7.4" cy="7" r="1.5" fill="#fff"/><path d="M11 17.5V9.5h2.6v1.1c.4-.7 1.3-1.3 2.6-1.3 2 0 2.8 1.3 2.8 3.3v4.9h-2.8v-4.4c0-1-.4-1.7-1.3-1.7-1 0-1.5.7-1.5 1.7v4.4H11z" fill="#fff"/></svg></a>
+    <a href="#" target="_blank" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#000"/><path d="M15.5 6.2c.3-1 .9-1.9 1.8-2.4v2.9c-.6-.1-1.2-.3-1.8-.5zM14 5.5v8.3c0 1.7-1.3 2.9-2.9 2.9-1.6 0-2.9-1.2-2.9-2.8 0-1.6 1.3-2.9 2.9-2.9.2 0 .4 0 .6.1v2.6c-.2-.1-.4-.2-.6-.2-.4 0-.7.3-.7.7s.3.7.7.7c.4 0 .8-.3.8-.8V3.6h2.1c.1 1.1.6 2.1 1.4 2.8-.4-.2-.9-.4-1.4-.9z" fill="#fff"/></svg></a>
+  </div>
+  <nav><a href="index.html">Home</a><a href="services.html" class="active">Services</a><a href="index.html#works">Works</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+</header>
+<section class="page-hero">
+  <div class="hero-grid">
+    <div class="hero-left"><h1>We Build Website<br>That Works<br>For You.</h1></div>
+    <div class="hero-right"><p>From website design to online stores, portals and automation — we build clean, professional systems that make your business look serious, save you time, and turn visitors into customers.</p></div>
+  </div>
+  <div class="hero-meta"><span>WEBSITES</span><span>PORTALS</span><span>E-COMMERCE</span><span>AUTOMATION</span></div>
+</section>
+<section class="intro">
+  <h2>Our Services.</h2><br>Built To Grow Your Business.
+  <p>Every business is different. That is why we do not sell templates. We listen to your idea, understand your customers, then design and build a solution that fits your budget and your goals.</p>
+</section>
+<!-- 01 WEBSITE DESIGN -->
+<section class="service-detail">
+  <div class="detail-images"><img class="main-img" src="businessweb1.jpg" alt="Website Design"><img class="small-img" src="businessweb2.jpg" alt="Website Design Detail"></div>
+  <div class="detail-text">
+    <span class="tag">MOST POPULAR</span>
+    <div class="num">01 — WEBSITE DESIGN</div>
+    <h2>Website Design That Makes Your Business Look Professional</h2>
+    <p>Your website is your first impression. We design modern, responsive websites that load fast, look clean on phone and computer, and make visitors trust you and contact you.</p>
+    <p>Whether you are a small business, a brand, or a professional, we build a website that shows your work, tells your story, and turns visitors into customers.</p>
+    <ul><li>Responsive design — perfect on phone, tablet and computer</li><li>Fast loading, clean layout and easy to navigate</li><li>Contact forms, WhatsApp button and Google Maps</li><li>Built to convert visitors into customers</li></ul>
+    <button class="mini-btn" onclick="openServiceForm('website')">Get This Service →</button>
+  </div>
+</section>
+<!-- 02 CUSTOM WEB APP / PORTAL -->
+<section class="service-detail reverse">
+  <div class="detail-images"><img class="main-img" src="custom1.jpg" alt="Custom Web App Portal"><img class="small-img" src="hair.jpg" alt="Portal Dashboard"></div>
+  <div class="detail-text">
+    <span class="tag">FOR SCHOOLS • CHURCHES • HOSPITALS • HOTELS</span>
+    <div class="num">02 — CUSTOM WEB APP / PORTAL</div>
+    <h2>Custom Portals For Schools, Churches, Hospitals &amp; Hotels</h2>
+    <p>Stop managing everything with paper and WhatsApp. We build secure portals where your staff, students, members or guests can log in, see information, make payments, book, and manage records in one place.</p>
+    <p>Each portal is built for your own process — admissions, attendance, appointments, bookings, reports, and more.</p>
+    <ul><li>Secure login for staff, students, members and guests</li><li>Management, scheduling, payments and records</li><li>Dashboards and reports you can understand</li><li>Built to grow with your organisation</li></ul>
+    <button class="mini-btn" onclick="openServiceForm('portal')">Get This Service →</button>
+  </div>
+</section>
+<!-- 03 EXCEL AUTOMATION -->
+<section class="service-detail">
+  <div class="detail-images"><img class="main-img" src="excel2.jpg" alt="Excel Automation"><img class="small-img" src="excel1.jpg" alt="Excel Dashboard"></div>
+  <div class="detail-text">
+    <span class="tag">SAVE TIME • REDUCE ERRORS</span>
+    <div class="num">03 — EXCEL AUTOMATION &amp; DATA SYSTEM</div>
+    <h2>Excel Automation That Does Your Reports For You</h2>
+    <p>Are you still copying and pasting in Excel every week? We automate your Excel work — reports, dashboards, calculations and data entry — so you click one button and your work is done.</p>
+    <p>Perfect for businesses that track sales, stock, staff, school records or finances in Excel.</p>
+    <ul><li>Automated reports and dashboards</li><li>Formulas, macros and clean data systems</li><li>Less manual work, fewer mistakes</li><li>Easy for your team to use</li></ul>
+    <button class="mini-btn" onclick="openServiceForm('excel')">Get This Service →</button>
+  </div>
+</section>
+<!-- 04 E-COMMERCE -->
+<section class="service-detail reverse">
+  <div class="detail-images"><img class="main-img" src="vic2.jpg" alt="E-commerce Website"><img class="small-img" src="Us1.jpg" alt="Online Store"></div>
+  <div class="detail-text">
+    <span class="tag">SELL ONLINE 24/7</span>
+    <div class="num">04 — E-COMMERCE WEBSITE</div>
+    <h2>Online Store That Sells For You Day &amp; Night</h2>
+    <p>We build online stores where customers can see your products, add to cart, pay online, and place orders easily — even while you are sleeping. Just like we did for Victoria Design Fabric.</p>
+    <p>From fabrics to fashion, food to gadgets, we set up your full store with payments and order management.</p>
+    <ul><li>Product pages, cart and checkout</li><li>Online payments and order tracking</li><li>Inventory and order management</li><li>Easy for customers to buy on phone</li></ul>
+    <button class="mini-btn" onclick="openServiceForm('ecommerce')">Get This Service →</button>
+  </div>
+</section>
+<!-- 05 EVENT CHECK-IN -->
+<section class="service-detail">
+  <div class="detail-images"><img class="main-img" src="Us1.jpg" alt="Event Check-in System"><img class="small-img" src="check2.jpg" alt="Barcode Check-in"></div>
+  <div class="detail-text">
+    <span class="tag">FAST • SECURE • NO QUEUE</span>
+    <div class="num">05 — EVENT CHECK-IN SYSTEM</div>
+    <h2>Event Check-in With PIN / Barcode Access</h2>
+    <p>No more long queues and paper lists at your event. We build a check-in system where guests enter with a PIN, QR code or barcode. Your team scans, confirms, and lets them in within seconds.</p>
+    <p>Perfect for weddings, conferences, church programs, school events, concerts and corporate events.</p>
+    <ul><li>PIN, QR code or barcode access</li><li>Fast check-in, no long queue</li><li>Guest list and attendance report</li><li>Secure — only invited guests enter</li></ul>
+    <button class="mini-btn" onclick="openServiceForm('event')">Get This Service →</button>
+  </div>
+</section>
+<!-- SERVICE FORM POPUP -->
+<div class="form-modal" id="serviceModal" onclick="if(event.target==this) closeServiceForm()">
+  <div class="form-box">
+    <button class="close-form" onclick="closeServiceForm()">×</button>
+    <span class="form-tag" id="formTag">GET THIS SERVICE</span>
+    <h2 id="formTitle">Tell us about your project</h2>
+    <p class="form-sub" id="formSub">Fill this small form. It opens your email app with everything filled in.</p>
+    <form onsubmit="submitServiceForm(event)">
+      <input type="hidden" id="serviceType" value="">
+      <div class="frow">
+        <div class="field"><label>Your Name *</label><input type="text" id="fName" placeholder="Ada Okonkwo" required></div>
+        <div class="field"><label>Phone / WhatsApp *</label><input type="tel" id="fPhone" placeholder="+234 815 652 2504" required></div>
+      </div>
+      <div class="field"><label>Email</label><input type="email" id="fEmail" placeholder="you@company.com"></div>
+      <div class="form-group" id="group-website">
+        <div class="field"><label>Business / Brand Name *</label><input type="text" id="wBusiness" placeholder="Your business name"></div>
+        <div class="field"><label>What does your business do? *</label><textarea id="wAbout" placeholder="Tell us what you sell or what you do..."></textarea></div>
+        <div class="frow">
+          <div class="field"><label>What pages do you need?</label><select id="wPages"><option>Home, About, Services, Contact</option><option>Home, About, Gallery / Works, Contact</option><option>Home, Shop, About, Contact</option><option>Not sure yet, help me choose</option></select></div>
+          <div class="field"><label>Do you have logo & photos?</label><select id="wLogo"><option>Yes, I have logo and photos</option><option>I have logo only</option><option>No, I need help with it</option></select></div>
+        </div>
+        <div class="field"><label>What should the website do for you?</label><select id="wGoal"><option>Bring me more customers / calls</option><option>Show my work and build trust</option><option>Take orders on WhatsApp</option><option>Just look professional online</option></select></div>
+      </div>
+      <div class="form-group" id="group-portal">
+        <div class="frow">
+          <div class="field"><label>Organisation Type *</label><select id="pType" onchange="updatePortalOptions()"><option>School</option><option>Church</option><option>Hospital / Clinic</option><option>Hotel</option><option>Other Organisation</option></select></div>
+          <div class="field"><label>Organisation Name *</label><input type="text" id="pOrg" placeholder="Name of school / church / hospital"></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label>How many people will use it?</label><select id="pUsers"><option>Less than 50</option><option>50 - 200</option><option>200 - 500</option><option>More than 500</option><option>Not sure</option></select></div>
+          <div class="field"><label>Who will log in?</label><select id="pWho"></select></div>
+        </div>
+        <div class="field"><label>What should the portal do? *</label><textarea id="pFeatures" placeholder="Example: admission, results, fees, attendance, appointments, bookings..."></textarea></div>
+        <div class="field"><label>Do you use paper / WhatsApp now?</label><select id="pNow"><option>Yes, paper and WhatsApp</option><option>Yes, Excel only</option><option>We have an old system</option><option>Nothing yet, starting fresh</option></select></div>
+      </div>
+      <div class="form-group" id="group-excel">
+        <div class="field"><label>Business / Organisation Name *</label><input type="text" id="eBusiness" placeholder="Your business name"></div>
+        <div class="field"><label>What Excel work do you do now? *</label><textarea id="eNow" placeholder="Example: I copy sales every day, I calculate salary, I do stock..."></textarea></div>
+        <div class="frow">
+          <div class="field"><label>What report do you want automatic?</label><select id="eReport"><option>Sales Report</option><option>Stock / Inventory Report</option><option>Salary / Staff Report</option><option>School / Student Report</option><option>Finance / Expenses Report</option><option>Other Report</option></select></div>
+          <div class="field"><label>How often?</label><select id="eOften"><option>Daily</option><option>Weekly</option><option>Monthly</option><option>Anytime I click</option></select></div>
+        </div>
+        <div class="field"><label>How many Excel files / sheets?</label><select id="eFiles"><option>1 file</option><option>2 - 5 files</option><option>More than 5 files</option><option>Not sure</option></select></div>
+      </div>
+      <div class="form-group" id="group-ecommerce">
+        <div class="field"><label>Shop / Business Name *</label><input type="text" id="cShop" placeholder="Your shop name"></div>
+        <div class="field"><label>What do you sell? *</label><textarea id="cProducts" placeholder="Example: fabrics, clothes, food, phones..."></textarea></div>
+        <div class="frow">
+          <div class="field"><label>How many products?</label><select id="cCount"><option>Less than 20 products</option><option>20 - 100 products</option><option>More than 100 products</option><option>Not sure yet</option></select></div>
+          <div class="field"><label>How should customers pay?</label><select id="cPay"><option>Bank Transfer</option><option>Paystack / Flutterwave</option><option>Pay on Delivery</option><option>WhatsApp Order Only</option></select></div>
+        </div>
+        <div class="field"><label>How do you deliver?</label><select id="cDelivery"><option>Customer picks up</option><option>Dispatch / Rider in Lagos</option><option>Nationwide delivery</option><option>Not sure yet</option></select></div>
+      </div>
+      <div class="form-group" id="group-event">
+        <div class="field"><label>Event Name *</label><input type="text" id="vEvent" placeholder="Example: My Wedding, Annual Conference"></div>
+        <div class="frow">
+          <div class="field"><label>Event Type</label><select id="vType"><option>Wedding</option><option>Conference / Seminar</option><option>Church Program</option><option>School Event</option><option>Concert / Party</option><option>Corporate Event</option><option>Other</option></select></div>
+          <div class="field"><label>Event Date</label><input type="date" id="vDate"></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label>How many guests?</label><select id="vGuests"><option>Less than 100</option><option>100 - 300</option><option>300 - 1000</option><option>More than 1000</option></select></div>
+          <div class="field"><label>Check-in Type</label><select id="vCheck"><option>QR Code / Barcode</option><option>PIN Code</option><option>Both PIN + QR Code</option><option>Not sure, advise me</option></select></div>
+        </div>
+        <div class="field"><label>Do you have guest list already?</label><select id="vList"><option>Yes, in Excel / paper</option><option>Yes, on WhatsApp</option><option>No, I need help with it</option></select></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label>When do you need it?</label><select id="fWhen"><option>As soon as possible</option><option>Within 2 weeks</option><option>Within 1 month</option><option>Just planning for now</option></select></div>
+        <div class="field"><label>Your Budget (Naira + Dollar)</label><select id="fBudget"></select></div>
+      </div>
+      <div class="field"><label>Any other thing we should know?</label><textarea id="fExtra" placeholder="Tell us anything else..."></textarea></div>
+      <button type="submit" class="send-btn">Send Enquiry →</button>
+      <p class="form-note">This opens your email app with the details filled in. We will reply to you.</p>
+    </form>
+  </div>
+</div>
+<section class="cta" id="contact">
+  <h2>Not Sure Which Service You Need?</h2>
+  <p>Tell me your idea. I will advise you on the best solution for your budget.</p>
+  <a class="btn" href="index.html#contact">Contact Us Today</a>
+</section>
+<footer>
+  <div class="footer-main">
+    <div class="f-brand"><b>OBANIFAA</b><p>We build websites and software apps that bring engagements and visibilities.</p></div>
+    <div>
+      <h4>Explore</h4>
+      <ul class="explore-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="work.html">Works</a></li>
+        <li><a href="about-us.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div><h4>Follow Us</h4><div class="f-socials">
+      <a href="https://www.instagram.com/obanifaa/" target="_blank" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><defs><linearGradient id="igGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F58529"/><stop offset=".5" stop-color="#DD2A7B"/><stop offset="1" stop-color="#8134AF"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" fill="url(#igGrad)"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg></a>
+      <a href="https://web.facebook.com/profile.php?id=61597462011117" target="_blank" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M13.5 21v-7h2.3l.4-2.8h-2.7V9.4c0-.8.3-1.4 1.5-1.4h1.3V5.5c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v2.3H8v2.8h2.4v7h3.1z" fill="#fff"/></svg></a>
+      <a href="https://www.linkedin.com/in/olayinka-oladapo-35a79743/" target="_blank" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="#0A66C2"/><rect x="6" y="9.5" width="2.8" height="8" fill="#fff"/><circle cx="7.4" cy="7" r="1.5" fill="#fff"/><path d="M11 17.5V9.5h2.6v1.1c.4-.7 1.3-1.3 2.6-1.3 2 0 2.8 1.3 2.8 3.3v4.9h-2.8v-4.4c0-1-.4-1.7-1.3-1.7-1 0-1.5.7-1.5 1.7v4.4H11z" fill="#fff"/></svg></a>
+      <a href="#" target="_blank" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#000"/><path d="M15.5 6.2c.3-1 .9-1.9 1.8-2.4v2.9c-.6-.1-1.2-.3-1.8-.5zM14 5.5v8.3c0 1.7-1.3 2.9-2.9 2.9-1.6 0-2.9-1.2-2.9-2.8 0-1.6 1.3-2.9 2.9-2.9.2 0 .4 0 .6.1v2.6c-.2-.1-.4-.2-.6-.2-.4 0-.7.3-.7.7s.3.7.7.7c.4 0 .8-.3.8-.8V3.6h2.1c.1 1.1.6 2.1 1.4 2.8-.4-.2-.9-.4-1.4-.9z" fill="#fff"/></svg></a>
+    </div></div>
+  </div>
+  <div class="footer-bottom">© 2026 OBANIFAA. All rights reserved. &nbsp; • &nbsp; Lagos, Nigeria &nbsp; • &nbsp; obamoment@gmail.com &nbsp; • &nbsp;2348156522504</div>
+</footer>
+<script>
+var serviceTitles={
+  website:{tag:'01 — WEBSITE DESIGN',title:'Website Design Enquiry',sub:'Tell us about your business, so we design the right website for you.'},
+  portal:{tag:'02 — CUSTOM PORTAL',title:'Portal Enquiry',sub:'Tell us about your organisation, so we build the right portal for you.'},
+  excel:{tag:'03 — EXCEL AUTOMATION',title:'Excel Automation Enquiry',sub:'Tell us what Excel work is stressing you, so we automate it for you.'},
+  ecommerce:{tag:'04 — E-COMMERCE WEBSITE',title:'Online Store Enquiry',sub:'Tell us what you sell, so we build a store that sells for you.'},
+  event:{tag:'05 — EVENT CHECK-IN',title:'Event Check-in Enquiry',sub:'Tell us about your event, so we make check-in fast and secure.'}
+};
+var portalOptions={
+  'School':{who:['Admin / School Owner only','Admin + Teachers','Admin + Teachers + Students','Admin + Teachers + Students + Parents'],features:'Example: admission, results, fees, attendance, timetable...',budgets:['Not sure yet','Below ₦300,000  ($200)','₦300,000 - ₦700,000  ($200 - $470)','₦700,000 - ₦1,500,000  ($470 - $1,000)','Above ₦1,500,000  ($1,000+)']},
+  'Church':{who:['Pastor / Admin only','Pastor + Church Workers','Pastor + Workers + Members','Members only'],features:'Example: member register, attendance, giving / tithe, departments, events...',budgets:['Not sure yet','Below ₦150,000  ($100)','₦150,000 - ₦350,000  ($100 - $230)','₦350,000 - ₦700,000  ($230 - $470)','Above ₦700,000  ($470+)']},
+  'Hospital / Clinic':{who:['Admin / Doctor only','Admin + Doctors + Nurses','Admin + Doctors + Patients','Doctors + Nurses + Patients'],features:'Example: patient register, appointments, records, billing...',budgets:['Not sure yet','Below ₦300,000  ($200)','₦300,000 - ₦700,000  ($200 - $470)','₦700,000 - ₦1,500,000  ($470 - $1,000)','Above ₦1,500,000  ($1,000+)']},
+  'Hotel':{who:['Admin / Manager only','Admin + Staff','Admin + Staff + Guests','Staff + Guests'],features:'Example: room booking, check-in, guest records, payments, housekeeping...',budgets:['Not sure yet','Below ₦300,000  ($200)','₦300,000 - ₦700,000  ($200 - $470)','₦700,000 - ₦1,500,000  ($470 - $1,000)','Above ₦1,500,000  ($1,000+)']},
+  'Other Organisation':{who:['Admin only','Admin + Staff','Admin + Staff + Clients / Members','Staff + Clients / Members'],features:'Example: tell us what you want the portal to do...',budgets:['Not sure yet','Below ₦250,000  ($165)','₦250,000 - ₦600,000  ($165 - $400)','₦600,000 - ₦1,200,000  ($400 - $800)','Above ₦1,200,000  ($800+)']}
+};
+var serviceBudgets={
+  website:['Not sure yet','Below ₦150,000  ($100)','₦150,000 - ₦350,000  ($100 - $230)','₦350,000 - ₦700,000  ($230 - $470)','Above ₦700,000  ($470+)'],
+  excel:['Not sure yet','Below ₦100,000  ($65)','₦100,000 - ₦250,000  ($65 - $165)','₦250,000 - ₦500,000  ($165 - $330)','Above ₦500,000  ($330+)'],
+  ecommerce:['Not sure yet','Below ₦300,000  ($200)','₦300,000 - ₦700,000  ($200 - $470)','₦700,000 - ₦1,500,000  ($470 - $1,000)','Above ₦1,500,000  ($1,000+)'],
+  event:['Not sure yet','Below ₦150,000  ($100)','₦150,000 - ₦350,000  ($100 - $230)','₦350,000 - ₦700,000  ($230 - $470)','Above ₦700,000  ($470+)'],
+  portal:['Not sure yet']
+};
+function setBudget(list){
+  var b=document.getElementById('fBudget');
+  b.innerHTML='';
+  list.forEach(function(t){var o=document.createElement('option');o.text=t;b.appendChild(o);});
+}
+function updatePortalOptions(){
+  var type=document.getElementById('pType').value;
+  var cfg=portalOptions[type]||portalOptions['Other Organisation'];
+  var who=document.getElementById('pWho');
+  who.innerHTML='';
+  cfg.who.forEach(function(t){var o=document.createElement('option');o.text=t;who.appendChild(o);});
+  document.getElementById('pFeatures').placeholder=cfg.features;
+  setBudget(cfg.budgets);
+}
+function openServiceForm(type){
+  document.getElementById('serviceType').value=type;
+  document.getElementById('formTag').innerText=serviceTitles[type].tag;
+  document.getElementById('formTitle').innerText=serviceTitles[type].title;
+  document.getElementById('formSub').innerText=serviceTitles[type].sub;
+  document.querySelectorAll('.form-group').forEach(function(g){g.classList.remove('active');});
+  document.getElementById('group-'+type).classList.add('active');
+  if(type=='portal'){updatePortalOptions();}
+  else{setBudget(serviceBudgets[type]);}
+  document.getElementById('serviceModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeServiceForm(){document.getElementById('serviceModal').classList.remove('open');document.body.style.overflow='';}
+function val(id){return document.getElementById(id).value||'';}
+function submitServiceForm(e){
+  e.preventDefault();
+  var type=document.getElementById('serviceType').value;
+  var name=val('fName'), phone=val('fPhone'), email=val('fEmail'), when=val('fWhen'), budget=val('fBudget'), extra=val('fExtra');
+  var subject='New Enquiry - '+serviceTitles[type].title+' from '+name;
+  var lines=['Service: '+serviceTitles[type].title,'Name: '+name,'Phone / WhatsApp: '+phone,'Email: '+email,''];
+  if(type=='website'){lines.push('Business / Brand Name: '+val('wBusiness'),'What business does: '+val('wAbout'),'Pages needed: '+val('wPages'),'Logo & Photos: '+val('wLogo'),'Goal: '+val('wGoal'));}
+  if(type=='portal'){lines.push('Organisation Type: '+val('pType'),'Organisation Name: '+val('pOrg'),'Number of users: '+val('pUsers'),'Who will log in: '+val('pWho'),'What portal should do: '+val('pFeatures'),'Current system: '+val('pNow'));}
+  if(type=='excel'){lines.push('Business Name: '+val('eBusiness'),'Current Excel work: '+val('eNow'),'Report needed: '+val('eReport'),'How often: '+val('eOften'),'Files / Sheets: '+val('eFiles'));}
+  if(type=='ecommerce'){lines.push('Shop Name: '+val('cShop'),'What you sell: '+val('cProducts'),'Number of products: '+val('cCount'),'Payment: '+val('cPay'),'Delivery: '+val('cDelivery'));}
+  if(type=='event'){lines.push('Event Name: '+val('vEvent'),'Event Type: '+val('vType'),'Event Date: '+val('vDate'),'Guests: '+val('vGuests'),'Check-in Type: '+val('vCheck'),'Guest list: '+val('vList'));}
+  lines.push('','When needed: '+when,'Budget: '+budget,'Other info: '+extra);
+  var body=lines.join('%0A');
+  window.location.href='mailto:obamoment@gmail.com?subject='+encodeURIComponent(subject)+'&body='+body;
+  closeServiceForm();
+}
+</script>
+</body>
+</html>

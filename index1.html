@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OBANIFAA - Websites & Software Apps That Bring You Customers</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#F6F7F4;color:#1E2A2A;line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{position:fixed;top:0;left:0;right:0;z-index:99;display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.06)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1px}
+.logo img{width:42px;height:42px;object-fit:cover;border-radius:10px}
+nav{display:flex;gap:22px;font-size:14px;font-weight:600}
+nav a:hover{color:#C9A227}
+.socials{display:flex;gap:8px;font-size:12px}
+.socials span{background:#1E2A2A;color:#fff;padding:6px 8px;border-radius:20px}
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 5% 60px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url('hero-white-shirt.jpg') center/cover;color:#fff}
+.hero h1{font-size:52px;line-height:1.05;max-width:900px;margin:0 auto 16px}
+.hero p{max-width:680px;margin:0 auto 26px;opacity:.92}
+.btn{display:inline-block;background:linear-gradient(135deg,#E8C547,#C9A227);color:#1E2A2A;padding:15px 30px;border-radius:30px;font-weight:800;box-shadow:0 10px 25px rgba(201,162,39,.35);transition:.3s}
+.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 30px rgba(201,162,39,.5)}
+.section{padding:80px 5%;max-width:1200px;margin:0 auto}
+.eyebrow{color:#C9A227;font-weight:800;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h2{font-size:36px;line-height:1.15;margin:10px 0 12px}
+.sub{color:#5a6b6b;max-width:700px;margin-bottom:30px}
+/* SERVICES - ARCH */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#EDE8DA;padding:28px 22px;border-radius:180px 180px 20px 20px;text-align:center;min-height:300px;transition:.3s;border:1px solid #e2ddd0}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 30px rgba(0,0,0,.08)}
+.card h3{font-size:19px;margin:12px 0 8px}
+.card p{font-size:14px;color:#5a6b6b}
+.icon{font-size:30px}
+/* ABOUT */
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+.about img{width:100%;border-radius:20px;object-fit:cover;aspect-ratio:4/5}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.values div{background:#fff;padding:16px;border-radius:14px;border:1px solid #eee}
+/* WORKS */
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.work{background:#fff;border-radius:18px;overflow:hidden;border:1px solid #eee}
+.work div{padding:18px}
+.work span{font-size:12px;background:#DCE9E3;padding:5px 10px;border-radius:20px;font-weight:700}
+/* STEPS */
+.steps{background:#DCE9E3;border-radius:24px;padding:36px}
+.steps-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.step{background:#fff;padding:18px;border-radius:16px}
+.step b{font-size:28px;color:#C9A227}
+/* TESTIMONIALS */
+.testi{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testi div{background:#fff;padding:22px;border-radius:18px;border:1px solid #eee}
+/* FAQ */
+.faq-item{background:#fff;border:1px solid #eee;border-radius:14px;margin-bottom:10px;overflow:hidden}
+.faq-q{padding:18px;cursor:pointer;font-weight:700;display:flex;justify-content:space-between}
+.faq-a{display:none;padding:0 18px 18px;color:#5a6b6b}
+.faq-item.open .faq-a{display:block}
+/* CONTACT */
+.contact{background:#1E2A2A;color:#fff;border-radius:24px;padding:60px 30px;text-align:center}
+.contact input,.contact select,.contact textarea{width:100%;max-width:520px;display:block;margin:10px auto;padding:13px;border-radius:10px;border:none}
+footer{padding:30px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:#5a6b6b}
+@media(max-width:850px){.grid,.works,.testi,.about{grid-template-columns:1fr}.steps-grid{grid-template-columns:1fr 1fr}.hero h1{font-size:34px}nav{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><img src="oba-logo.jpg" alt="OBA"> OBANIFAA</div>
+  <nav><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#works">Works</a><a href="#steps">How It Works</a><a href="#contact">Contact</a></nav>
+  <div class="socials"><span>IG</span><span>FB</span><span>IN</span><span>TikTok</span></div>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <p class="eyebrow" style="color:#E8C547">OBANIFAA • LAGOS, NIGERIA</p>
+    <h1>I design websites & software apps that bring you customers.</h1>
+    <p>I am Olayinka Oladapo. I help business owners in Lagos and beyond to look professional online, get more customers, and grow with custom software.</p>
+    <a class="btn" href="#contact">Start Your Project →</a>
+    <p style="margin-top:18px;font-size:13px">Trusted by business owners in Lagos & beyond • Scroll to explore ↓</p>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <p class="eyebrow">Services I Provide For My Clients</p>
+  <h2>What I Can Build For You</h2>
+  <p class="sub">Clean design. Working systems. Real results for your business.</p>
+  <div class="grid">
+    <div class="card"><div class="icon">🌐</div><h3>Website Design</h3><p>Professional websites that make your business look trusted and bring you customers.</p></div>
+    <div class="card"><div class="icon">💻</div><h3>Custom Web App / Portal</h3><p>For Schools, Churches, Hospitals, Hotels & Businesses. School Portal, Church Portal, Hospital Portal, Hotel Booking Portal.</p></div>
+    <div class="card"><div class="icon">📊</div><h3>Excel Automation & Data System</h3><p>Smart Excel sheets with formulas for fast data entry, automatic calculations, reports and dashboards.</p></div>
+    <div class="card"><div class="icon">🛒</div><h3>E-commerce Website</h3><p>Sell online with a beautiful store. Customers can browse, order and pay with ease.</p></div>
+    <div class="card"><div class="icon">🎟️</div><h3>Event Check-in Management System - with PIN / Barcode Access</h3><p>Invite-only events. Each guest gets a unique PIN or Barcode. Scan at entrance for access. No PIN, no entry.</p></div>
+    <div class="card"><div class="icon">⭐</div><h3>Built For You</h3><p>Tell me your idea and budget. I will build the right system for your school, church, hospital, hotel or business.</p><br><a class="btn" href="#contact">Start Your Project</a></div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="about">
+    <img src="black-suit.jpg" alt="Olayinka Oladapo">
+    <div>
+      <p class="eyebrow">About Obanifaa</p>
+      <h2>Designing Digital Experiences That Build Trust And Drive Growth</h2>
+      <p>I am <b>Olayinka Oladapo, Founder of OBANIFAA</b>, a Website Designer and Software Developer based in Lagos, Nigeria.</p><br>
+      <p>At OBANIFAA, we design and develop websites, custom web applications and portals for schools, churches, hospitals, hotels and growing businesses. We also build Excel Automation & Data Systems and secure Event Check-in Systems with PIN / Barcode Access.</p><br>
+      <p>Our work is guided by clarity, excellence and reliability. We believe every business deserves a digital presence that is clean, professional, functional and built to deliver measurable results.</p>
+      <div class="values">
+        <div><b>Excellence in Design</b><p style="font-size:13px">Clean, user-focused experiences</p></div>
+        <div><b>Reliable Systems</b><p style="font-size:13px">Secure, scalable solutions</p></div>
+        <div><b>Commitment to Clients</b><p style="font-size:13px">From idea to delivery</p></div>
+      </div>
+      <a class="btn" href="#contact">Work With Me</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="works">
+  <p class="eyebrow">My Recent Works</p>
+  <h2>Selected Works</h2>
+  <div class="works">
+    <div class="work"><div><span>E-commerce</span><h3 style="margin-top:10px">Victoria Design Fabric</h3><p style="color:#5a6b6b;font-size:14px">Beautiful online store for fabrics. Customers browse and order with ease.</p></div></div>
+    <div class="work"><div><span>Brand Website</span><h3 style="margin-top:10px">Obanifa</h3><p style="color:#5a6b6b;font-size:14px">Clean brand website that presents the business professionally.</p></div></div>
+    <div class="work"><div><span>Event System</span><h3 style="margin-top:10px">Event Check-in System</h3><p style="color:#5a6b6b;font-size:14px">PIN / Barcode Access. Secure, fast check-in, no double entry.</p></div></div>
+  </div>
+</section>
+
+<section class="section" id="steps">
+  <div class="steps">
+    <p class="eyebrow">How It Works</p>
+    <h2>Simple Steps To Work With Me</h2>
+    <div class="steps-grid">
+      <div class="step"><b>01</b><h3>Tell Me Your Idea & Budget</h3><p style="font-size:14px;color:#5a6b6b">Share your vision, goals, requirements & tell me your budget.</p></div>
+      <div class="step"><b>02</b><h3>I Plan & Design</h3><p style="font-size:14px;color:#5a6b6b">I plan your structure and design a clean preview for you.</p></div>
+      <div class="step"><b>03</b><h3>I Build & Develop</h3><p style="font-size:14px;color:#5a6b6b">I build your website, portal or system with care.</p></div>
+      <div class="step"><b>04</b><h3>You Approve</h3><p style="font-size:14px;color:#5a6b6b">Review, give feedback and we refine until perfect.</p></div>
+      <div class="step"><b>05</b><h3>Launch & Support</h3><p style="font-size:14px;color:#5a6b6b">Your website goes live, plus support and training after launch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <p class="eyebrow">Testimonials</p>
+  <h2>What Our Clients Say</h2>
+  <div class="testi">
+    <div><p>★★★★★</p><p>"OBANIFAA built our e-commerce website beautifully. Clean, professional and our customers now order with ease. Highly recommended."</p><b>- Victoria Design Fabric</b></div>
+    <div><p>★★★★★</p><p>"The school portal is excellent. Parents can check results easily and our work is now organised. Very reliable."</p><b>- School Client</b></div>
+    <div><p>★★★★★</p><p>"The Event Check-in with PIN / Barcode made our event secure and stress-free. No double entry, fast check-in. Very professional."</p><b>- Event Client</b></div>
+  </div>
+</section>
+
+<section class="section">
+  <p class="eyebrow">FAQ</p>
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item"><div class="faq-q">How much does a website cost? <span>+</span></div><div class="faq-a">Tell me your idea and budget, and I will give you a clear quote.</div></div>
+  <div class="faq-item"><div class="faq-q">How long does it take to build? <span>+</span></div><div class="faq-a">Most websites take 7 to 14 days, depending on scope.</div></div>
+  <div class="faq-item"><div class="faq-q">Do you provide support after launch? <span>+</span></div><div class="faq-a">Yes, I provide support and training after launch.</div></div>
+  <div class="faq-item"><div class="faq-q">Can you build for my school, church, hospital or hotel? <span>+</span></div><div class="faq-a">Yes, I build custom portals and systems for schools, churches, hospitals, hotels and businesses.</div></div>
+</section>
+
+<section class="section" id="contact">
+  <div class="contact">
+    <p class="eyebrow" style="color:#E8C547">Contact</p>
+    <h2>Let's Build Your Website & System</h2>
+    <p style="opacity:.85">Tell me about your school, church, hospital, hotel or business project and tell me your budget.</p>
+    <form onsubmit="alert('Thank you! Your message has been received. Olayinka will reply soon.');return false;">
+      <input type="text" placeholder="Your Name" required>
+      <input type="text" placeholder="WhatsApp / Phone" required>
+      <select required><option value="">What do you need?</option><option>Website Design</option><option>Custom Web App / Portal</option><option>Excel Automation & Data System</option><option>E-commerce Website</option><option>Event Check-in System - PIN / Barcode</option></select>
+      <input type="text" placeholder="Tell me your budget" required>
+      <textarea rows="4" placeholder="Tell me your idea..."></textarea>
+      <button class="btn" type="submit" style="border:none;cursor:pointer">Start Your Project →</button>
+    </form>
+    <p style="margin-top:20px;font-size:13px;opacity:.7">Instagram: obanifaa • Facebook • LinkedIn • TikTok</p>
+  </div>
+</section>
+
+<footer>
+  <div><b>OBANIFAA</b> • © 2026 Olayinka Oladapo. All rights reserved.</div>
+  <div>Instagram • Facebook • LinkedIn • TikTok</div>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    q.parentElement.classList.toggle('open');
+  });
+});
+</script>
+</body>
+</html>

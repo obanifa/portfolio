@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OBANIFAA - Digital Design Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, Helvetica, sans-serif}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{background:#fff}
+  header{position:absolute;top:0;left:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:16px 4%;z-index:10;background:linear-gradient(to bottom, rgba(0,0,0,.35), transparent)}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand img{width:72px;height:72px;object-fit:contain;background:transparent;border:none}
+  .brand span{color:#fff;font-size:30px;font-weight:900;letter-spacing:1px}
+  .socials{display:flex;gap:12px;align-items:center}
+  .socials a{position:relative;width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:transparent;flex-shrink:0}
+  .socials a svg{width:26px;height:26px;display:block}
+  .socials a::after{content:attr(data-label);position:absolute;top:130%;left:50%;transform:translateX(-50%);background:#111;color:#fff;font-size:12px;font-weight:700;letter-spacing:.5px;padding:6px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s;z-index:20}
+  .socials a:hover::after,.socials a:focus::after{opacity:1}
+  nav{display:flex;gap:28px}
+  nav a{color:#fff;text-decoration:none;font-size:17px;font-weight:600}
+  nav a:hover{color:#E8C15A}
+  .menu-btn{display:none;background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.5);font-size:22px;line-height:1;padding:7px 11px;border-radius:8px;cursor:pointer}
+  .hero{min-height:125vh;background:linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.15)), url('hero-white-shirt.jpg') top center / cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:170px 5% 60px;color:#fff}
+  .eyebrow{display:flex;align-items:center;gap:16px;justify-content:center}
+  .eyebrow .line{width:80px;height:2px;background:#E8C15A;display:block;flex-shrink:0;opacity:1}
+  .eyebrow h3{color:#E8C15A;font-size:28px;letter-spacing:3px}
+  .studio{color:#E8C15A;font-size:15px;letter-spacing:3px;font-weight:700;margin:8px 0 18px}
+  .hero h1{font-size:58px;line-height:1.1;max-width:900px;font-weight:900;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+  .hero p{font-family:'Courier New', Courier, monospace;max-width:680px;font-size:19px;line-height:1.6;margin:22px 0 32px;font-weight:500;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+  .btn{background:linear-gradient(#F2D67C,#D4A82A);color:#fff;padding:16px 42px;border-radius:50px;text-decoration:none;font-size:18px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.25);cursor:pointer;border:none}
+  .btn:hover{transform:translateY(-2px)}
+  .services{padding:50px 4%;text-align:center;background:#fff}
+  .services h2{color:#1E3A2B;font-size:36px;font-weight:900}
+  .services .sub{font-family:'Space Mono','IBM Plex Mono','Courier New',monospace;font-size:15px;color:#333;margin:6px 0 28px}
+  .services-grid{display:flex;gap:14px;max-width:1000px;margin:0 auto;align-items:stretch}
+  .service-card{flex:1;min-width:0;height:300px;background:transparent;perspective:1000px;cursor:pointer}
+  .flip-inner{position:relative;width:100%;height:100%;transition:transform .7s ease;transform-style:preserve-3d}
+  .service-card:hover .flip-inner{transform:rotateY(180deg)}
+  .flip-front,.flip-back{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:90px;padding:28px 14px 20px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+  .flip-front{background:#F5EEDD}
+  .flip-back{background:#1E3A2B;transform:rotateY(180deg);justify-content:center}
+  .service-icon{width:48px;height:48px;margin:0 auto 12px;border:1px solid #D4C15A;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:#C19A2E;flex-shrink:0}
+  .flip-front h3{font-size:14px;line-height:1.3;color:#111;margin-bottom:8px}
+  .flip-front p{font-size:11px;line-height:1.6;color:#555}
+  .flip-back a{border:1px solid #fff;color:#fff;background:transparent;padding:9px 20px;border-radius:50px;font-size:11px;font-weight:800;letter-spacing:1px;white-space:nowrap;text-decoration:none;cursor:pointer}
+  .about{padding:50px 4%;max-width:1200px;margin:0 auto;display:flex;gap:40px;align-items:center}
+  .about-img{position:relative;flex:1}
+  .about-img img{width:100%;height:auto;max-height:520px;object-fit:contain;object-position:center;background:#f0f0f0;border-radius:14px;display:block}
+  .exp-badge{position:absolute;right:-10px;bottom:24px;background:#fff;border-radius:12px;padding:14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.15);text-align:center}
+  .exp-badge b{font-size:28px;color:#C19A2E}
+  .exp-badge span{display:block;font-size:13px;color:#333}
+  .about-text{flex:1;text-align:left}
+  .about-text .kicker{display:flex;align-items:center;justify-content:flex-end;gap:12px;color:#C19A2E;font-weight:700;letter-spacing:3px;font-size:13px;font-family:Georgia, 'Times New Roman', serif}
+  .about-text .kicker::before{content:"";width:60px;height:1px;background:#C19A2E;display:block}
+  .about-text h2{font-size:38px;line-height:1.15;color:#1A2A22;margin:14px 0;font-family:Georgia, 'Times New Roman', serif;font-weight:400}
+  .about-text p{font-size:15px;line-height:1.7;color:#555;margin-bottom:12px}
+  .values{margin:18px 0 22px;display:flex;flex-direction:column;gap:14px}
+  .value{display:flex;gap:14px;align-items:flex-start;text-align:left}
+  .value .v-icon{width:48px;height:48px;flex-shrink:0;border-radius:50%;background:#FFF8E1;border:1px solid #E8C15A;display:flex;align-items:center;justify-content:center;font-size:18px}
+  .value b{font-size:17px;color:#111}
+  .value span{display:block;font-size:14px;color:#666;line-height:1.5;margin-top:2px}
+  .testi{max-width:900px;margin:30px auto 0;text-align:center;padding:0 4%}
+  .testi .stars{color:#E8C15A;font-size:20px;letter-spacing:4px}
+  .testi p{font-size:18px;line-height:1.6;color:#333;font-style:italic;margin:12px 0}
+  .testi b{color:#1E3A2B}
+  .testi span{display:block;font-size:13px;color:#777;margin-top:4px}
+  .dots{margin-top:14px;display:flex;gap:6px;justify-content:center}
+  .dots i{width:8px;height:8px;border-radius:50%;background:#ddd;display:block}
+  .dots i.on{background:#E8C15A;width:18px;border-radius:10px}
+  .works{padding:50px 4%;background:#fff;text-align:center}
+  .works h2{color:#1E3A2B;font-size:36px;font-weight:900}
+  .works .sub{font-size:15px;color:#333;margin:6px 0 28px}
+  .works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1200px;margin:0 auto;text-align:left}
+  .work-card{background:#F8F6EF;border:1px solid #eee;border-radius:16px;overflow:hidden;padding:18px 14px 14px;box-shadow:0 5px 20px rgba(0,0,0,0.05);transition:transform .3s, box-shadow .3s;cursor:pointer}
+  .work-card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,.12)}
+  .laptop{background:#111;border-radius:12px 12px 0 0;padding:10px 10px 0 10px;position:relative}
+  .laptop::before{content:"";position:absolute;top:4px;left:50%;transform:translateX(-50%);width:6px;height:6px;background:#444;border-radius:50%;z-index:2}
+  .laptop-screen{background:#fff;border-radius:6px 6px 0 0;overflow:hidden;height:170px;position:relative;transition:overflow .1s}
+  .laptop-screen img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease, box-shadow .35s ease;position:relative;z-index:1}
+  .laptop-screen span{position:absolute;top:8px;left:8px;background:#E8C15A;color:#111;font-size:10px;font-weight:800;letter-spacing:1px;padding:5px 8px;border-radius:4px;z-index:4}
+  .work-card:hover .laptop-screen{overflow:visible}
+  .work-card:hover .laptop-screen img{transform:scale(1.12) translateY(-18px);box-shadow:0 18px 30px rgba(0,0,0,.35);border-radius:8px;z-index:5}
+  .laptop-base{height:14px;background:#D9D9D9;border-radius:0 0 14px 14px;position:relative;margin:0 -4px;z-index:3}
+  .laptop-base::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:80px;height:5px;background:#B5B5B5;border-radius:0 0 8px 8px}
+  .work-card h3{font-size:16px;color:#111;padding:14px 4px 4px;line-height:1.4;position:relative;z-index:4}
+  .work-card p{font-family:'Space Mono','IBM Plex Mono','Courier New',monospace;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#666;line-height:1.5;padding:0 4px 4px}
+  .process{background:#EAF2EA;padding:50px 4%;max-width:1200px;margin:0 auto;border-bottom:8px solid #1E3A2B}
+  .process-wrap{display:flex;gap:50px;align-items:flex-start}
+  .process-left{flex:1;position:sticky;top:30px;text-align:left}
+  .process-left .kicker{display:flex;align-items:center;gap:12px;color:#1E3A2B;font-weight:700;letter-spacing:3px;font-size:13px}
+  .process-left .kicker::before{content:"";width:40px;height:2px;background:#1E3A2B;display:block}
+  .process-left h2{color:#1E3A2B;font-size:38px;line-height:1.1;font-weight:900;margin:14px 0 10px}
+  .process-left .left-sub{font-size:14px;color:#333;line-height:1.6;margin-bottom:12px}
+  .process-left p{font-size:13px;color:#555;line-height:1.7}
+  .ready-box{margin-top:22px;background:#D9EAD3;border:1px solid #7CB87C;border-radius:14px;padding:22px 18px;text-align:center}
+  .ready-box h3{font-size:28px;color:#1E3A2B;margin-bottom:8px}
+  .ready-box p{font-size:13px;color:#333;line-height:1.6}
+  .ready-box .ready-btn{display:inline-block;margin:14px 0 8px;background:#4CAF50;color:#fff;padding:10px 28px;border-radius:50px;text-decoration:none;font-weight:800;font-size:14px}
+  .ready-box span{display:block;font-size:11px;color:#555}
+  .process-right{flex:1.15;position:relative}
+  .timeline{position:relative;padding-left:56px;display:flex;flex-direction:column;gap:18px}
+  .timeline-line{position:absolute;left:18px;top:10px;bottom:10px;width:2px;background:#D0D0D0}
+  .timeline-progress{position:absolute;left:18px;top:10px;width:2px;background:#4CAF50;height:0;transition:height .1s linear}
+  .timeline-dot{position:absolute;left:11px;top:10px;width:16px;height:16px;background:#4CAF50;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #4CAF50;z-index:3;transition:top .1s linear}
+  .step{position:relative;display:flex;gap:0;align-items:flex-start}
+  .step-num{position:absolute;left:-56px;top:18px;width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid #D0D0D0;color:#555;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;z-index:2;transition:.3s}
+  .step-card{background:#fff;border:1px solid #E5E5E5;border-radius:12px;padding:18px 18px;text-align:left;flex:1;transition:.3s}
+  .step-card h4{font-size:16px;color:#111;margin:0 0 6px}
+  .step-card p{font-size:13px;color:#555;line-height:1.6}
+  .step.active .step-num{background:#4CAF50;border-color:#4CAF50;color:#fff}
+  .step.active .step-card{border-color:#4CAF50;box-shadow:0 4px 18px rgba(76,175,80,.15)}
+  .cta{background:#1E3A2B;color:#fff;text-align:center;padding:44px 4% 30px}
+  .cta h2{font-family:'Space Mono','IBM Plex Mono','Courier New',monospace;font-size:32px;font-weight:700}
+  .cta p{font-family:'Space Mono','IBM Plex Mono','Courier New',monospace;font-size:14px;color:#ddd;margin:8px 0 20px}
+  .cta .btn{display:inline-block;background:linear-gradient(#F2D67C,#D4A82A);color:#111;font-family:Arial, Helvetica, sans-serif}
+  .footer-main{background:#1E3A2B;color:#fff;display:flex;gap:30px;max-width:1100px;margin:0 auto;padding:20px 4% 30px;text-align:left}
+  .footer-main>div{flex:1}
+  .footer-main .f-brand b{font-size:30px;color:#E8C15A;letter-spacing:1px}
+  .footer-main .f-brand p{font-size:13px;line-height:1.6;color:#ddd;margin-top:8px;max-width:260px}
+  .footer-main h4{color:#E8C15A;font-size:16px;margin-bottom:12px}
+  .footer-main a{color:#fff;text-decoration:none;font-size:14px;line-height:2}
+  .footer-main a:hover{color:#E8C15A}
+  .explore-list{list-style:none;display:flex;flex-direction:column;gap:2px}
+  .explore-list li a{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-size:14px;line-height:2}
+  .explore-list li a:hover{color:#E8C15A}
+  .explore-list li a::before{content:"•";color:#E8C15A;font-size:18px;line-height:1}
+  .footer-main .f-socials{display:flex;flex-direction:column;gap:14px;margin-top:4px;align-items:flex-start}
+  .footer-main .f-socials a{display:flex;align-items:center;justify-content:center;width:34px;height:34px;background:transparent;color:#fff;text-decoration:none;line-height:1}
+  .footer-main .f-socials a:hover{transform:translateY(-2px)}
+  .footer-main .f-socials a svg{width:32px;height:32px;display:block;flex-shrink:0}
+  .footer-bottom{background:#2A5A3A;color:#fff;text-align:center;padding:14px 4%;font-size:12px}
+  /* POPUP - START YOUR PROJECT */
+  .modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.65);z-index:100;align-items:center;justify-content:center;padding:10px}
+  .modal-overlay.open{display:flex}
+  .modal-box{background:#fff;width:100%;max-width:980px;height:620px;max-height:94vh;border-radius:16px;position:relative;display:flex;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .modal-left{width:34%;position:relative;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden}
+  .modal-left img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+  .modal-left::after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.25) 48%, rgba(0,0,0,0) 72%)}
+  .modal-left-content{position:relative;z-index:2;padding:18px 18px 16px;text-align:left}
+  .modal-left-content h3{font-size:20px;line-height:1.25;margin-bottom:5px}
+  .modal-left-content p{font-size:12px;line-height:1.5;color:#e6e6e6;margin-bottom:11px}
+  .modal-socials{display:flex;gap:8px;flex-wrap:wrap}
+  .modal-socials a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
+  .modal-socials a svg{width:20px;height:20px;display:block}
+  .modal-right{width:66%;padding:20px 24px 14px;overflow:hidden;text-align:left;position:relative;display:flex;flex-direction:column;background:#F5EEDD}
+  .modal-close{position:absolute;top:8px;right:10px;background:#eee;border:none;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;z-index:5}
+  .modal-right h2{font-size:22px;color:#1E3A2B;margin-bottom:3px;padding-right:32px}
+  .modal-right .modal-sub{font-size:13px;color:#666;line-height:1.4;margin-bottom:14px}
+  .modal-form{display:flex;flex-direction:column;flex:1;justify-content:space-between;gap:10px}
+  .form-row{display:flex;gap:12px}
+  .form-row>div{flex:1}
+  .modal-right label{display:block;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#333;margin-bottom:5px}
+  .modal-right input,.modal-right select,.modal-right textarea{width:100%;padding:12px 12px;border:1px solid #ddd;border-radius:10px;font-size:14px;margin-bottom:0;outline:none;background:#fff}
+  .modal-right textarea{height:88px;resize:none;flex:1;min-height:88px}
+  .budget-row{display:flex;gap:0;border:1px solid #ddd;border-radius:10px;overflow:hidden;background:#fff}
+  .budget-row .curr-btn{flex:0 0 48px;background:#f5f5f5;border:none;font-size:17px;font-weight:800;cursor:pointer;color:#888;border-right:1px solid #ddd}
+  .budget-row .curr-btn.active{background:#1E3A2B;color:#E8C15A}
+  .budget-row input{border:none;margin:0;border-radius:0}
+  .other-box{display:none}
+  .other-box.show{display:block}
+  .other-box input{margin-bottom:0}
+  .send-btn{width:100%;background:#1E7A3A;color:#fff;border:none;padding:13px;border-radius:50px;font-size:15px;font-weight:800;cursor:pointer}
+  .send-note{font-size:12px;color:#777;text-align:center;line-height:1.5;margin:0}
+  .send-note a{color:#1E7A3A;font-weight:700}
+  /* SERVICE DETAIL POPUP */
+  .service-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.65);z-index:110;align-items:center;justify-content:center;padding:12px}
+  .service-overlay.open{display:flex}
+  .service-box{background:#fff;width:100%;max-width:860px;max-height:92vh;border-radius:18px;overflow-y:auto;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .service-close{position:absolute;top:12px;right:12px;background:#fff;border:none;width:34px;height:34px;border-radius:50%;font-size:17px;cursor:pointer;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  .service-hero{padding:28px 28px 0;text-align:left}
+  .service-hero .s-kicker{color:#C19A2E;font-size:12px;font-weight:800;letter-spacing:2px}
+  .service-hero h2{font-size:28px;color:#1E3A2B;margin:8px 0 10px;line-height:1.2}
+  .service-hero p{font-size:14.5px;line-height:1.7;color:#555}
+  .service-gallery{display:flex;gap:14px;padding:18px 28px 0}
+  .service-gallery img{flex:1;width:50%;height:220px;object-fit:cover;border-radius:14px;background:#f0f0f0}
+  .service-body{padding:18px 28px 26px;text-align:left}
+  .service-body h4{font-size:16px;color:#1E3A2B;margin:0 0 10px}
+  .service-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+  .service-list li{font-size:14px;line-height:1.6;color:#444;padding-left:22px;position:relative}
+  .service-list li::before{content:"✓";position:absolute;left:0;color:#1E7A3A;font-weight:900}
+  .service-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .service-cta .lets-btn{background:#1E7A3A;color:#fff;border:none;padding:13px 32px;border-radius:50px;font-size:15px;font-weight:800;cursor:pointer}
+  .service-cta span{font-size:12.5px;color:#777}
+  /* LET'S WORK TOGETHER POPUP */
+  .work-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.65);z-index:120;align-items:center;justify-content:center;padding:12px}
+  .work-overlay.open{display:flex}
+  .work-box{background:#F5EEDD;width:100%;max-width:860px;max-height:92vh;border-radius:18px;overflow-y:auto;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .work-close{position:absolute;top:12px;right:12px;background:#fff;border:none;width:34px;height:34px;border-radius:50%;font-size:17px;cursor:pointer;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  .work-head{padding:28px 28px 0;text-align:left}
+  .work-head .w-kicker{color:#C19A2E;font-size:12px;font-weight:800;letter-spacing:2px}
+  .work-head h2{font-size:28px;color:#1E3A2B;margin:8px 0 10px;line-height:1.2}
+  .work-head p{font-size:14.5px;line-height:1.7;color:#555}
+  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:18px 28px 0}
+  .why-card{background:#fff;border:1px solid #EADFC0;border-radius:14px;padding:16px;text-align:left}
+  .why-card .why-icon{width:42px;height:42px;border-radius:50%;background:#FFF8E1;border:1px solid #E8C15A;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:10px}
+  .why-card h4{font-size:15px;color:#1E3A2B;margin-bottom:6px}
+  .why-card p{font-size:13px;line-height:1.6;color:#555}
+  .work-form-wrap{padding:20px 28px 26px;text-align:left}
+  .work-form-wrap h3{font-size:20px;color:#1E3A2B;margin-bottom:4px}
+  .work-form-wrap .w-sub{font-size:13px;color:#666;margin-bottom:14px}
+  .work-form{display:flex;flex-direction:column;gap:12px}
+  .work-form .form-row{display:flex;gap:12px}
+  .work-form .form-row>div{flex:1}
+  .work-form label{display:block;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#333;margin-bottom:5px}
+  .work-form input,.work-form textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:14px;outline:none;background:#fff}
+  .work-form textarea{height:90px;resize:none}
+  .work-budget{display:flex;gap:0;border:1px solid #ddd;border-radius:10px;overflow:hidden;background:#fff}
+  .work-budget .curr-btn{flex:0 0 48px;background:#f5f5f5;border:none;font-size:17px;font-weight:800;cursor:pointer;color:#888;border-right:1px solid #ddd}
+  .work-budget .curr-btn.active{background:#1E3A2B;color:#E8C15A}
+  .work-budget input{border:none;margin:0;border-radius:0}
+  .work-send{width:100%;background:#1E7A3A;color:#fff;border:none;padding:13px;border-radius:50px;font-size:15px;font-weight:800;cursor:pointer}
+  .work-note{font-size:12px;color:#777;text-align:center;line-height:1.5}
+  .work-note a{color:#1E7A3A;font-weight:700}
+  @media(max-width:768px){
+    header{flex-wrap:wrap;gap:10px;padding:12px 4%;justify-content:center;text-align:center}
+    .brand{width:100%;justify-content:center}
+    .brand img{width:56px;height:56px}
+    .brand span{font-size:24px}
+    .socials{order:2;gap:10px}
+    .socials a{width:34px;height:34px}
+    .socials a svg{width:22px;height:22px}
+    .socials a::after{font-size:11px;padding:5px 8px}
+    .menu-btn{display:block;order:3}
+    nav{order:4;width:100%;display:none;flex-direction:column;gap:0;background:rgba(0,0,0,.85);border-radius:10px;padding:6px 0;margin-top:6px;justify-content:center;flex-wrap:nowrap}
+    nav.open{display:flex}
+    nav a{display:block;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:16px}
+    nav a:last-child{border-bottom:none}
+    .hero{background-position:50% 10%;padding-top:170px;min-height:125vh}
+    .hero h1{font-size:32px;line-height:1.2}
+    .hero p{font-size:16px}
+    .eyebrow h3{font-size:20px}
+    .eyebrow .line{width:45px}
+    .btn{padding:14px 32px;font-size:16px}
+    .services{padding:36px 4%}
+    .services h2{font-size:28px}
+    .services-grid{flex-direction:column;max-width:320px}
+    .service-card{height:240px}
+    .flip-front,.flip-back{border-radius:60px 60px 14px 14px;padding:20px 16px}
+    .about{flex-direction:column;gap:24px;padding:30px 4%}
+    .about-img{width:100%}
+    .about-img img{height:auto;max-height:420px}
+    .exp-badge{right:8px}
+    .about-text h2{font-size:28px}
+    .about-text{text-align:center}
+    .about-text .kicker{justify-content:center}
+    .values{text-align:left}
+    .works-grid{grid-template-columns:1fr;max-width:340px}
+    .process-wrap{flex-direction:column;gap:24px}
+    .process-left{position:static;text-align:center}
+    .process-left .kicker{justify-content:center}
+    .process-left h2{font-size:28px}
+    .footer-main{flex-direction:column;text-align:center}
+    .footer-main .f-brand p{margin:8px auto 0}
+    .explore-list{max-width:200px;margin:0 auto;text-align:left}
+    .footer-main .f-socials{max-width:200px;margin:0 auto;align-items:center}
+    .cta h2{font-size:26px}
+    .modal-box{flex-direction:column;height:auto;max-height:94vh;overflow-y:auto}
+    .modal-left{width:100%;min-height:170px}
+    .modal-right{width:100%;overflow:visible;padding:18px 16px;background:#F5EEDD}
+    .form-row{flex-direction:column;gap:10px}
+    .modal-right textarea{height:80px}
+    .modal-right h2{font-size:19px}
+    .modal-right input,.modal-right select,.modal-right textarea{font-size:14px}
+    .modal-right label{font-size:11px}
+    .send-note{font-size:11.5px}
+    .service-hero{padding:22px 18px 0}
+    .service-hero h2{font-size:22px}
+    .service-gallery{flex-direction:column;padding:14px 18px 0}
+    .service-gallery img{width:100%;height:180px}
+    .service-body{padding:16px 18px 22px}
+    .work-head{padding:22px 18px 0}
+    .work-head h2{font-size:22px}
+    .why-grid{grid-template-columns:1fr;padding:14px 18px 0}
+    .work-form-wrap{padding:18px 18px 22px}
+    .work-form .form-row{flex-direction:column;gap:12px}
+  }
+  @media(min-width:769px) and (max-width:900px){
+    .services-grid{flex-wrap:wrap}
+    .service-card{flex:1 1 40%}
+    .works-grid{grid-template-columns:repeat(2,1fr)}
+    .process-wrap{flex-direction:column}
+    .process-left{position:static}
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="logo.jpg" alt="OBANIFAA Logo"><span>OBANIFAA</span></a>
+  <div class="socials">
+    <a href="https://www.instagram.com/obanifaa/" target="_blank" data-label="Instagram" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24"><defs><linearGradient id="igGradTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F58529"/><stop offset=".5" stop-color="#DD2A7B"/><stop offset="1" stop-color="#8134AF"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" fill="url(#igGradTop)"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg></a>
+    <a href="https://web.facebook.com/profile.php?id=61597462011117" target="_blank" data-label="Facebook" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M13.5 21v-7h2.3l.4-2.8h-2.7V9.4c0-.8.3-1.4 1.5-1.4h1.3V5.5c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v2.3H8v2.8h2.4v7h3.1z" fill="#fff"/></svg></a>
+    <a href="https://www.linkedin.com/in/olayinka-oladapo-35a79743/" target="_blank" data-label="LinkedIn" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="#0A66C2"/><rect x="6" y="9.5" width="2.8" height="8" fill="#fff"/><circle cx="7.4" cy="7" r="1.5" fill="#fff"/><path d="M11 17.5V9.5h2.6v1.1c.4-.7 1.3-1.3 2.6-1.3 2 0 2.8 1.3 2.8 3.3v4.9h-2.8v-4.4c0-1-.4-1.7-1.3-1.7-1 0-1.5.7-1.5 1.7v4.4H11z" fill="#fff"/></svg></a>
+    <a href="#" target="_blank" data-label="TikTok" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#000"/><path d="M15.5 6.2c.3-1 .9-1.9 1.8-2.4v2.9c-.6-.1-1.2-.3-1.8-.5zM14 5.5v8.3c0 1.7-1.3 2.9-2.9 2.9-1.6 0-2.9-1.2-2.9-2.8 0-1.6 1.3-2.9 2.9-2.9.2 0 .4 0 .6.1v2.6c-.2-.1-.4-.2-.6-.2-.4 0-.7.3-.7.7s.3.7.7.7c.4 0 .8-.3.8-.8V3.6h2.1c.1 1.1.6 2.1 1.4 2.8-.4-.2-.9-.4-1.4-.9z" fill="#fff"/></svg></a>
+  </div>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  <nav id="mainNav">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="work.html">Works</a>
+    <a href="about-us.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="eyebrow"><span class="line"></span><h3>OBANIFAA</h3><span class="line"></span></div>
+  <div class="studio">DIGITAL DESIGN STUDIO</div>
+  <h1>I design websites &amp; software apps that gives you engagement and growth.</h1>
+  <p>We help brands look professional at the cyberspace, attract more visibilities, and grow with custom websites and software built to convert.</p>
+  <a class="btn" href="javascript:void(0)" onclick="openProjectModal()">Start Your Project</a>
+</section>
+<section class="services">
+  <h2>Our Services</h2>
+  <p class="sub">End-to-End Digital Solutions Tailored To Your Business Needs</p>
+  <div class="services-grid">
+    <div class="service-card"><div class="flip-inner"><div class="flip-front"><div class="service-icon">🖥</div><h3>Website Design</h3><p>Responsive, modern websites focused on conversion and speed</p></div><div class="flip-back"><a onclick="openServiceModal('website')">LEARN MORE</a></div></div></div>
+    <div class="service-card"><div class="flip-inner"><div class="flip-front"><div class="service-icon">🏫</div><h3>Custom Web App / Portal for Schools Churches Hospitals Hotels</h3><p>Secure portals for management, scheduling, payments, more</p></div><div class="flip-back"><a onclick="openServiceModal('custom')">LEARN MORE</a></div></div></div>
+    <div class="service-card"><div class="flip-inner"><div class="flip-front"><div class="service-icon">📊</div><h3>Excel Automation &amp; Data System</h3><p>Automate reports, dashboards, and data workflows in Excel</p></div><div class="flip-back"><a onclick="openServiceModal('excel')">LEARN MORE</a></div></div></div>
+    <div class="service-card"><div class="flip-inner"><div class="flip-front"><div class="service-icon">🛒</div><h3>E-commerce Website</h3><p>Online stores with payments, inventory, and order management</p></div><div class="flip-back"><a onclick="openServiceModal('ecom')">LEARN MORE</a></div></div></div>
+    <div class="service-card"><div class="flip-inner"><div class="flip-front"><div class="service-icon">📷</div><h3>Event Check-in Management System with PIN / Barcode Access</h3><p>Seamless check-in for events using PIN, QR or barcode scanning</p></div><div class="flip-back"><a onclick="openServiceModal('event')">LEARN MORE</a></div></div></div>
+  </div>
+</section>
+<section class="about">
+  <div class="about-img"><img src="black-suit.jpg" alt="Olayinka Oladapo - OBANIFAA"><div class="exp-badge"><b>+5 Years</b><span>Experienced</span></div></div>
+  <div class="about-text">
+    <div class="kicker">ABOUT OBANIFAA</div>
+    <h2>Designing Digital Experiences That Build Trust And Drive Growth</h2>
+    <p>I am Olayinka Oladapo, Founder of OBANIFAA, a Website Designer and Software Developer based in Lagos, Nigeria.</p>
+    <p>At OBANIFAA, we design and develop websites, custom web applications and portals for schools, churches, hospitals, hotels and growing businesses. We also build Excel Automation &amp; Data Systems and secure Event Check-in Systems with PIN / Barcode Access.</p>
+    <p>Our work is guided by clarity, excellence and reliability. We believe every business deserves a digital presence that is clean, professional, functional and built to deliver measurable results.</p>
+    <div class="values">
+      <div class="value"><div class="v-icon">✦</div><div><b>Excellence in Design</b><span>Crafting clean, user-focused digital experiences</span></div></div>
+      <div class="value"><div class="v-icon">🛡</div><div><b>Reliable Systems</b><span>Secure, scalable solutions built to perform</span></div></div>
+      <div class="value"><div class="v-icon">🤝</div><div><b>Commitment to Clients</b><span>Dedicated partnership from idea to delivery</span></div></div>
+    </div>
+    <a class="btn" href="javascript:void(0)" onclick="openWorkModal()">Let's Work Together</a>
+  </div>
+</section>
+<section class="testi">
+  <div class="stars">★★★★★</div>
+  <h2 style="color:#1E3A2B;font-size:28px;margin:8px 0">What Clients Say</h2>
+  <p>"OBANIFAA built a beautiful website for Victoria Design Fabric. Our customers can now see our fabrics, place orders easily, and trust our brand. Since the website launched, we have more orders and more customers. The work was clean, fast, and professional."</p>
+  <b>Happiness</b>
+  <span>CEO, Victoria Design Fabric</span>
+  <div class="dots"><i class="on"></i><i></i><i></i></div>
+</section>
+<section class="works">
+  <h2>Selected Works</h2>
+  <p class="sub">Recent projects delivered for our clients</p>
+  <div class="works-grid">
+    <div class="work-card"><div class="laptop"><div class="laptop-screen"><span>E-COMMERCE</span><img src="victoria.jpg" alt="Victoria Design Fabric"></div></div><div class="laptop-base"></div><h3>Victoria Design Fabric</h3><p>E-commerce Store for Fabrics</p></div>
+    <div class="work-card"><div class="laptop"><div class="laptop-screen"><span>BRAND WEBSITE</span><img src="obanifaa.jpg" alt="Obanifa"></div></div><div class="laptop-base"></div><h3>Obanifa</h3><p>Brand Website</p></div>
+    <div class="work-card"><div class="laptop"><div class="laptop-screen"><span>INVESTMENT COMPANY</span><img src="excel.jpg" alt="Adedatos Investment Company"></div></div><div class="laptop-base"></div><h3>Adedatos Investment Company</h3><p>Investment Company Website</p></div>
+  </div>
+</section>
+<section class="process" id="roadmap">
+  <div class="process-wrap">
+    <div class="process-left">
+      <div class="kicker">HOW IT WORKS?</div>
+      <h2>5 Roadmaps<br>To Work With Me</h2>
+      <p class="left-sub">It all starts with a single first step.</p>
+      <p>Simple steps to work with me. Tell me your idea, we agree on budget, I design and build, you approve, and your website goes live.</p>
+      <div class="ready-box"><h3>Ready to start?</h3><p>Ready to grow your business online? Let's talk about your project and get you started.</p><a class="ready-btn" href="https://wa.me/2348156522504?text=Hello%20OBANIFAA%2C%20I%20want%20to%20talk%20about%20my%20project" target="_blank">Let's Talk</a><span>All queries are replied within 24hrs</span></div>
+    </div>
+    <div class="process-right">
+      <div class="timeline" id="timeline">
+        <div class="timeline-line"></div>
+        <div class="timeline-progress" id="timelineProgress"></div>
+        <div class="timeline-dot" id="timelineDot"></div>
+        <div class="step"><div class="step-num">1</div><div class="step-card"><h4>01. Tell Me Your Idea</h4><p>Share your vision, goals and requirements</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-card"><h4>02. Your Budget</h4><p>Tell me your budget, we plan around it</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-card"><h4>03. I Design &amp; Build</h4><p>I craft the design and develop the solution</p></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-card"><h4>04. You Approve</h4><p>Review, feedback and refine until perfect</p></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-card"><h4>05. Your Website Goes Live</h4><p>Launch-ready and published for your audience</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="cta" id="contact">
+  <h2>Let's Build You A Website That Works</h2>
+  <p>Ready to grow your business online? Let's talk about your project and get you started.</p>
+  <a class="btn" href="contact.html">Contact Us Today</a>
+</section>
+<footer>
+  <div class="footer-main">
+    <div class="f-brand"><b>OBANIFAA</b><p>We build websites and software apps that bring engagements and visibilities.</p></div>
+    <div>
+      <h4>Explore</h4>
+      <ul class="explore-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="work.html">Works</a></li>
+        <li><a href="about-us.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div><h4>Follow Us</h4><div class="f-socials">
+      <a href="https://www.instagram.com/obanifaa/" target="_blank" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><defs><linearGradient id="igGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F58529"/><stop offset=".5" stop-color="#DD2A7B"/><stop offset="1" stop-color="#8134AF"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" fill="url(#igGrad)"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg></a>
+      <a href="https://web.facebook.com/profile.php?id=61597462011117" target="_blank" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M13.5 21v-7h2.3l.4-2.8h-2.7V9.4c0-.8.3-1.4 1.5-1.4h1.3V5.5c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v2.3H8v2.8h2.4v7h3.1z" fill="#fff"/></svg></a>
+      <a href="https://www.linkedin.com/in/olayinka-oladapo-35a79743/" target="_blank" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="#0A66C2"/><rect x="6" y="9.5" width="2.8" height="8" fill="#fff"/><circle cx="7.4" cy="7" r="1.5" fill="#fff"/><path d="M11 17.5V9.5h2.6v1.1c.4-.7 1.3-1.3 2.6-1.3 2 0 2.8 1.3 2.8 3.3v4.9h-2.8v-4.4c0-1-.4-1.7-1.3-1.7-1 0-1.5.7-1.5 1.7v4.4H11z" fill="#fff"/></svg></a>
+      <a href="#" target="_blank" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#000"/><path d="M15.5 6.2c.3-1 .9-1.9 1.8-2.4v2.9c-.6-.1-1.2-.3-1.8-.5zM14 5.5v8.3c0 1.7-1.3 2.9-2.9 2.9-1.6 0-2.9-1.2-2.9-2.8 0-1.6 1.3-2.9 2.9-2.9.2 0 .4 0 .6.1v2.6c-.2-.1-.4-.2-.6-.2-.4 0-.7.3-.7.7s.3.7.7.7c.4 0 .8-.3.8-.8V3.6h2.1c.1 1.1.6 2.1 1.4 2.8-.4-.2-.9-.4-1.4-.9z" fill="#fff"/></svg></a>
+    </div></div>
+  </div>
+  <div class="footer-bottom">© 2026 OBANIFAA. All rights reserved. &nbsp; • &nbsp; Lagos, Nigeria &nbsp; • &nbsp; obamoment@gmail.com &nbsp; • &nbsp;2348156522504</div>
+</footer>
+
+<!-- SERVICE DETAIL POPUPS -->
+<div class="service-overlay" id="service-website" onclick="if(event.target===this) closeServiceModal('website')">
+  <div class="service-box">
+    <button class="service-close" onclick="closeServiceModal('website')">✕</button>
+    <div class="service-hero"><div class="s-kicker">WEBSITE DESIGN</div><h2>Website Design That Makes People Trust You</h2><p>Your website is your first impression. We design clean, fast, mobile-friendly websites that show your business clearly, make customers trust you, and make them contact you or buy from you.</p></div>
+    <div class="service-gallery"><img src="web1.jpg" alt="Website Design Example 1"><img src="web2.jpg" alt="Website Design Example 2"></div>
+    <div class="service-body"><h4>What you get:</h4><ul class="service-list"><li>Modern, responsive design that looks perfect on phone, tablet and laptop</li><li>Clear Home, About, Services and Contact pages that tell your story</li><li>Fast loading, easy to navigate, built to convert visitors to customers</li><li>WhatsApp, call and contact buttons so customers can reach you quickly</li><li>Basic SEO setup so people can find you on Google</li></ul><div class="service-cta"><button class="lets-btn" onclick="goToProject('website')">Let's Build →</button><span>Reply within 24hrs • Lagos, Nigeria</span></div></div>
+  </div>
+</div>
+<div class="service-overlay" id="service-custom" onclick="if(event.target===this) closeServiceModal('custom')">
+  <div class="service-box">
+    <button class="service-close" onclick="closeServiceModal('custom')">✕</button>
+    <div class="service-hero"><div class="s-kicker">CUSTOM WEB APP / PORTAL</div><h2>Custom Portals for Schools, Churches, Hospitals & Hotels</h2><p>Stop managing everything on paper and WhatsApp. We build secure portals where your staff, students, members or patients can log in, see information, make payments and stay organised — all in one place.</p></div>
+    <div class="service-gallery"><img src="custom1.jpg" alt="Custom Portal Example 1"><img src="custom2.jpg" alt="Custom Portal Example 2"></div>
+    <div class="service-body"><h4>What you get:</h4><ul class="service-list"><li>School portal: results, fees, admissions, student records</li><li>Church portal: membership, departments, giving, events</li><li>Hospital / Clinic portal: patients, appointments, records</li><li>Hotel portal: bookings, rooms, guests, payments</li><li>Secure login, admin dashboard, easy to manage</li></ul><div class="service-cta"><button class="lets-btn" onclick="goToProject('custom')">Let's Build →</button><span>Reply within 24hrs • Lagos, Nigeria</span></div></div>
+  </div>
+</div>
+<div class="service-overlay" id="service-excel" onclick="if(event.target===this) closeServiceModal('excel')">
+  <div class="service-box">
+    <button class="service-close" onclick="closeServiceModal('excel')">✕</button>
+    <div class="service-hero"><div class="s-kicker">EXCEL AUTOMATION & DATA SYSTEM</div><h2>Stop Doing Manual Work in Excel</h2><p>If you spend hours copying, calculating and fixing Excel every week, we can automate it. We turn your messy Excel sheets into smart systems that calculate, report and organise automatically.</p></div>
+    <div class="service-gallery"><img src="excel1.jpg" alt="Excel Automation Example 1"><img src="excel2.jpg" alt="Excel Automation Example 2"></div>
+    <div class="service-body"><h4>What you get:</h4><ul class="service-list"><li>Automated reports, invoices, payroll and stock sheets</li><li>Dashboards that show sales, expenses and performance at a glance</li><li>Formulas, buttons and forms that reduce errors</li><li>Data cleaning and organised systems for your team</li><li>Training so your staff can use it easily</li></ul><div class="service-cta"><button class="lets-btn" onclick="goToProject('excel')">Let's Build →</button><span>Reply within 24hrs • Lagos, Nigeria</span></div></div>
+  </div>
+</div>
+<div class="service-overlay" id="service-ecom" onclick="if(event.target===this) closeServiceModal('ecom')">
+  <div class="service-box">
+    <button class="service-close" onclick="closeServiceModal('ecom')">✕</button>
+    <div class="service-hero"><div class="s-kicker">E-COMMERCE WEBSITE</div><h2>Sell Online, Even While You Sleep</h2><p>Turn your products into an online store that customers can browse, order and pay for anytime. Like Victoria Design Fabric — customers see your products clearly, trust your brand and order easily.</p></div>
+    <div class="service-gallery"><img src="ecomm1.jpg" alt="E-commerce Example 1"><img src="vic2.jpg" alt="E-commerce Example 2"></div>
+    <div class="service-body"><h4>What you get:</h4><ul class="service-list"><li>Beautiful product pages with photos, prices and descriptions</li><li>Cart, checkout and payment options your customers trust</li><li>Order management, stock and WhatsApp order alerts</li><li>Easy for you to add or remove products yourself</li><li>Mobile-friendly store that loads fast</li></ul><div class="service-cta"><button class="lets-btn" onclick="goToProject('ecom')">Let's Build →</button><span>Reply within 24hrs • Lagos, Nigeria</span></div></div>
+  </div>
+</div>
+<div class="service-overlay" id="service-event" onclick="if(event.target===this) closeServiceModal('event')">
+  <div class="service-box">
+    <button class="service-close" onclick="closeServiceModal('event')">✕</button>
+    <div class="service-hero"><div class="s-kicker">EVENT CHECK-IN SYSTEM</div><h2>Fast, Secure Check-in With PIN / Barcode</h2><p>No more long queues and paper lists at your event. Guests get a unique PIN or barcode, your team scans it at the door, and you know exactly who came in — in seconds.</p></div>
+    <div class="service-gallery"><img src="checkin1.jpg" alt="Event Check-in Example 1"><img src="checkin2.jpg" alt="Event Check-in Example 2"></div>
+    <div class="service-body"><h4>What you get:</h4><ul class="service-list"><li>Unique PIN / QR / Barcode for each guest or invitee</li><li>Fast scan check-in at the door, no paper stress</li><li>Live list of who checked in, who is yet to come</li><li>Stops fake invites and double entry</li><li>Perfect for weddings, conferences, church and school events</li></ul><div class="service-cta"><button class="lets-btn" onclick="goToProject('event')">Let's Build →</button><span>Reply within 24hrs • Lagos, Nigeria</span></div></div>
+  </div>
+</div>
+
+<!-- LET'S WORK TOGETHER POPUP -->
+<div class="work-overlay" id="workModal" onclick="if(event.target===this) closeWorkModal()">
+  <div class="work-box">
+    <button class="work-close" onclick="closeWorkModal()">✕</button>
+    <div class="work-head">
+      <div class="w-kicker">WHY YOUR BUSINESS NEEDS A WEBSITE</div>
+      <h2>Give Your Company An Online Presence That Works For You</h2>
+      <p>In today's world, if people cannot find you online, they will find your competitor. A good website is not just a design — it is your office online, open 24/7, speaking for you, selling for you and building trust for you.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">💬</div><h4>Engagement</h4><p>Your customers can chat, ask questions, book, order and reach you easily on WhatsApp, call or form. Your website keeps the conversation going, even when you are busy.</p></div>
+      <div class="why-card"><div class="why-icon">✦</div><h4>Creativity</h4><p>Show your brand the way you want the world to see it. Your colours, your story, your style — designed creatively to make people remember you and not forget you.</p></div>
+      <div class="why-card"><div class="why-icon">⚡</div><h4>Performance</h4><p>A fast, clear website loads quickly, works on every phone, and turns visitors into customers. No slow pages, no confusion — just smooth performance that brings results.</p></div>
+      <div class="why-card"><div class="why-icon">👁</div><h4>Visibility</h4><p>Be seen on Google, Instagram and everywhere people search. Your office may be in Lagos, but your website can be seen by anyone, anywhere, at any time.</p></div>
+    </div>
+    <div class="work-form-wrap">
+      <h3>Let's Work Together</h3>
+      <p class="w-sub">Tell me your idea. I will reply within 24hrs.</p>
+      <form class="work-form" onsubmit="sendWorkForm(event)">
+        <div class="form-row">
+          <div><label>Name</label><input type="text" id="wName" placeholder="Your full name" required></div>
+          <div><label>Phone (WhatsApp)</label><input type="tel" id="wPhone" placeholder="+234 ..." required></div>
+        </div>
+        <div><label>Email Address</label><input type="email" id="wEmail" placeholder="you@company.com" required></div>
+        <div><label>Tell Me Your Idea</label><textarea id="wIdea" placeholder="Tell me about your company, your idea, what you want your website to do..." required></textarea></div>
+        <div><label>Your Budget</label>
+          <div class="work-budget">
+            <button type="button" class="curr-btn active" id="wBtnNaira" onclick="setWorkCurrency('₦')">₦</button>
+            <button type="button" class="curr-btn" id="wBtnDollar" onclick="setWorkCurrency('$')">$</button>
+            <input type="text" id="wBudget" placeholder="e.g. 250,000">
+          </div>
+        </div>
+        <button type="submit" class="work-send">Send →</button>
+        <p class="work-note">This opens your email with the details filled in. We use your details to reply to this enquiry. We will not share your email with anyone else. If you prefer, email us at <a href="mailto:obamoment@gmail.com">obamoment@gmail.com</a> directly.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- POPUP FORM - START YOUR PROJECT -->
+<div class="modal-overlay" id="projectModal" onclick="if(event.target===this) closeProjectModal()">
+  <div class="modal-box">
+    <div class="modal-left">
+      <img src="servicepix.jpg" alt="OBANIFAA Services">
+      <div class="modal-left-content">
+        <h3>Let's Build Something Great Together</h3>
+        <p>Tell me your idea. I will reply within 24hrs and help you plan it.</p>
+        <div class="modal-socials">
+          <a href="https://www.instagram.com/obanifaa/" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><defs><linearGradient id="igGradPop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F58529"/><stop offset=".5" stop-color="#DD2A7B"/><stop offset="1" stop-color="#8134AF"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" fill="url(#igGradPop)"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg></a>
+          <a href="https://web.facebook.com/profile.php?id=61597462011117" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M13.5 21v-7h2.3l.4-2.8h-2.7V9.4c0-.8.3-1.4 1.5-1.4h1.3V5.5c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v2.3H8v2.8h2.4v7h3.1z" fill="#fff"/></svg></a>
+          <a href="https://www.linkedin.com/in/olayinka-oladapo-35a79743/" target="_blank" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="#0A66C2"/><rect x="6" y="9.5" width="2.8" height="8" fill="#fff"/><circle cx="7.4" cy="7" r="1.5" fill="#fff"/><path d="M11 17.5V9.5h2.6v1.1c.4-.7 1.3-1.3 2.6-1.3 2 0 2.8 1.3 2.8 3.3v4.9h-2.8v-4.4c0-1-.4-1.7-1.3-1.7-1 0-1.5.7-1.5 1.7v4.4H11z" fill="#fff"/></svg></a>
+          <a href="#" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#000"/><path d="M15.5 6.2c.3-1 .9-1.9 1.8-2.4v2.9c-.6-.1-1.2-.3-1.8-.5zM14 5.5v8.3c0 1.7-1.3 2.9-2.9 2.9-1.6 0-2.9-1.2-2.9-2.8 0-1.6 1.3-2.9 2.9-2.9.2 0 .4 0 .6.1v2.6c-.2-.1-.4-.2-.6-.2-.4 0-.7.3-.7.7s.3.7.7.7c.4 0 .8-.3.8-.8V3.6h2.1c.1 1.1.6 2.1 1.4 2.8-.4-.2-.9-.4-1.4-.9z" fill="#fff"/></svg></a>
+          <a href="https://wa.me/2348156522504" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#25D366"/><path d="M12 5.5c-3.6 0-6.5 2.9-6.5 6.5 0 1.2.3 2.3.9 3.3L5.5 18.5l3.3-.9c.9.5 2 0.8 3.2 0.8 3.6 0 6.5-2.9 6.5-6.5S15.6 5.5 12 5.5zm3.4 9.3c-.1.4-.8.7-1.1.8-.3.1-.7.1-1.1 0-.4-.1-1-.3-1.7-.7-.7-.4-1.3-1-1.7-1.6-.4-.5-.6-1-.6-1.5 0-.5.3-1 .6-1.3.2-.2.4-.3.6-.3.2 0 .4 0 .5 0 .2 0 .4 0 .6.5l.8 1.2c.1.2.1.3 0 .5l-.3.4c-.1.1-.2.2-.1.4.2.4.6.9 1.1 1.2.4.3.8.4 1 .5.2.1.3 0 .4-.1l.5-.6c.2-.2.4-.2.6-.1l1.3.6c.2.1.3.2.3.4 0 .1 0 .3-.1.6z" fill="#fff"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="modal-right">
+      <button class="modal-close" onclick="closeProjectModal()">✕</button>
+      <h2>Start Your Project</h2>
+      <p class="modal-sub">Fill this form and we will get back to you within 24hrs.</p>
+      <form class="modal-form" onsubmit="sendProject(event)">
+        <div class="form-row">
+          <div><label>Your Name</label><input type="text" id="pName" placeholder="Your full name" required></div>
+          <div><label>Company or Institution</label><input type="text" id="pCompany" placeholder="Company / school / church"></div>
+        </div>
+        <div class="form-row">
+          <div><label>Email Address</label><input type="email" id="pEmail" placeholder="you@company.com" required></div>
+          <div><label>Phone (WhatsApp)</label><input type="tel" id="pPhone" placeholder="+234 ..." required></div>
+        </div>
+        <label>Describe Your Business</label>
+        <select id="pBusiness" onchange="checkOther(this)" required>
+          <option value="">Select what you need...</option>
+          <option>Landing page</option>
+          <option>Ecommerce</option>
+          <option>School site</option>
+          <option>Booking site</option>
+          <option>Portal</option>
+          <option>Invitee check-in management system</option>
+          <option>Clinic portal</option>
+          <option>Hotel portal</option>
+          <option>Data system & automation</option>
+          <option>Responsive Design</option>
+          <option value="Others">Others</option>
+        </select>
+        <div class="other-box" id="otherBox">
+          <input type="text" id="pOther" placeholder="Tell us what you need...">
+        </div>
+        <div class="form-row">
+          <div><label>Tell Your Project - Budget</label>
+            <div class="budget-row">
+              <button type="button" class="curr-btn active" id="btnNaira" onclick="setCurrency('₦')">₦</button>
+              <button type="button" class="curr-btn" id="btnDollar" onclick="setCurrency('$')">$</button>
+              <input type="text" id="pBudget" placeholder="e.g. 250,000">
+            </div>
+          </div>
+          <div><label>When do you need it?</label>
+            <select id="pWhen" required>
+              <option value="">Select timeline...</option>
+              <option>As soon as possible</option>
+              <option>Within 1 week</option>
+              <option>Within 2 weeks</option>
+              <option>Just planning for now</option>
+            </select>
+          </div>
+        </div>
+        <label>Tell Us About Your Project</label>
+        <textarea id="pMessage" placeholder="Tell us about your project, your goals, features you want..." required></textarea>
+        <button type="submit" class="send-btn">Send →</button>
+        <p class="send-note">This opens your email with the details filled in. We use your details to reply to this enquiry. We will not share your email with anyone else. If you prefer, email us at <a href="mailto:obamoment@gmail.com">obamoment@gmail.com</a> directly.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+const timeline = document.getElementById('timeline');
+const progress = document.getElementById('timelineProgress');
+const dot = document.getElementById('timelineDot');
+const steps = document.querySelectorAll('.step');
+function updateTimeline(){
+  if(!timeline) return;
+  const rect = timeline.getBoundingClientRect();
+  const total = rect.height;
+  const viewportMiddle = window.innerHeight * 0.55;
+  let p = (viewportMiddle - rect.top) / total;
+  p = Math.max(0, Math.min(1, p));
+  const h = p * (total - 20);
+  progress.style.height = h + 'px';
+  dot.style.top = (10 + h) + 'px';
+  steps.forEach((step, i) => {
+    const stepTop = step.offsetTop;
+    if(h + 20 >= stepTop + 20){ step.classList.add('active'); }
+    else { step.classList.remove('active'); }
+  });
+}
+window.addEventListener('scroll', updateTimeline);
+window.addEventListener('resize', updateTimeline);
+updateTimeline();
+</script>
+<script>
+var btn = document.getElementById('menuBtn');
+var nav = document.getElementById('mainNav');
+if(btn && nav){
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    nav.classList.toggle('open');
+    btn.textContent = nav.classList.contains('open') ? '✕' : '☰';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ nav.classList.remove('open'); btn.textContent='☰'; });
+  });
+  document.addEventListener('click', function(e){
+    if(!nav.contains(e.target) && e.target!==btn){ nav.classList.remove('open'); btn.textContent='☰'; }
+  });
+}
+</script>
+<script>
+var currentCurrency = '₦';
+var workCurrency = '₦';
+function openProjectModal(){ document.getElementById('projectModal').classList.add('open'); }
+function closeProjectModal(){ document.getElementById('projectModal').classList.remove('open'); }
+function openServiceModal(id){ document.getElementById('service-' + id).classList.add('open'); }
+function closeServiceModal(id){ document.getElementById('service-' + id).classList.remove('open'); }
+function openWorkModal(){ document.getElementById('workModal').classList.add('open'); }
+function closeWorkModal(){ document.getElementById('workModal').classList.remove('open'); }
+function goToProject(id){
+  closeServiceModal(id);
+  var sel = document.getElementById('pBusiness');
+  if(sel){
+    if(id==='website') sel.value='Landing page';
+    if(id==='custom') sel.value='Portal';
+    if(id==='excel') sel.value='Data system & automation';
+    if(id==='ecom') sel.value='Ecommerce';
+    if(id==='event') sel.value='Invitee check-in management system';
+  }
+  openProjectModal();
+}
+function setCurrency(c){
+  currentCurrency = c;
+  document.getElementById('btnNaira').classList.toggle('active', c==='₦');
+  document.getElementById('btnDollar').classList.toggle('active', c==='$');
+}
+function setWorkCurrency(c){
+  workCurrency = c;
+  document.getElementById('wBtnNaira').classList.toggle('active', c==='₦');
+  document.getElementById('wBtnDollar').classList.toggle('active', c==='$');
+}
+function checkOther(sel){
+  var box = document.getElementById('otherBox');
+  if(sel.value==='Others'){ box.classList.add('show'); document.getElementById('pOther').required = true; }
+  else { box.classList.remove('show'); document.getElementById('pOther').required = false; }
+}
+function sendProject(e){
+  e.preventDefault();
+  var name = document.getElementById('pName').value;
+  var company = document.getElementById('pCompany').value;
+  var email = document.getElementById('pEmail').value;
+  var phone = document.getElementById('pPhone').value;
+  var business = document.getElementById('pBusiness').value;
+  if(business==='Others'){ business = 'Others - ' + document.getElementById('pOther').value; }
+  var budget = currentCurrency + ' ' + document.getElementById('pBudget').value;
+  var when = document.getElementById('pWhen').value;
+  var message = document.getElementById('pMessage').value;
+  var subject = "New Project from " + name + " - " + business;
+  var body = "Name: " + name + "%0A" + "Company / Institution: " + company + "%0A" + "Email: " + email + "%0A" + "Phone (WhatsApp): " + phone + "%0A" + "Describe Your Business: " + business + "%0A" + "Budget: " + budget + "%0A" + "When do you need it: " + when + "%0A%0A" + "Tell us about your project:%0A" + message;
+  window.location.href = "mailto:obamoment@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + body;
+  closeProjectModal();
+}
+function sendWorkForm(e){
+  e.preventDefault();
+  var name = document.getElementById('wName').value;
+  var phone = document.getElementById('wPhone').value;
+  var email = document.getElementById('wEmail').value;
+  var idea = document.getElementById('wIdea').value;
+  var budget = workCurrency + ' ' + document.getElementById('wBudget').value;
+  var subject = "Let's Work Together - " + name;
+  var body = "Name: " + name + "%0A" + "Phone (WhatsApp): " + phone + "%0A" + "Email Address: " + email + "%0A" + "Your Budget: " + budget + "%0A%0A" + "Tell Me Your Idea:%0A" + idea;
+  window.location.href = "mailto:obamoment@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + body;
+  closeWorkModal();
+}
+</script>
+</body>
+</html>
