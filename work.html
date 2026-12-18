@@ -26,7 +26,7 @@
   .filters button.active,.filters button:hover{background:#1E3A2B;color:#fff}
   .works-wrap{max-width:1200px;margin:0 auto;padding:0 4% 50px}
   .works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left}
-  .work-card{background:#F8F6EF;border:1px solid #eee;border-radius:16px;overflow:hidden;padding:18px 14px 14px;box-shadow:0 5px 20px rgba(0,0,0,.05);cursor:pointer;transition:.3s}
+  .work-card{position:relative;background:#F8F6EF;border:1px solid #eee;border-radius:16px;overflow:hidden;padding:18px 14px 14px;box-shadow:0 5px 20px rgba(0,0,0,.05);cursor:pointer;transition:.3s}
   .work-card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,.12)}
   .work-img{position:relative;height:170px;border-radius:10px;overflow:hidden;background:#ddd}
   .work-img img,.work-img video{width:100%;height:100%;object-fit:cover;display:block}
@@ -38,13 +38,21 @@
   .work-card .type{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#666;padding:0 4px}
   .work-card .detail{font-size:13px;line-height:1.6;color:#555;padding:8px 4px 10px}
   .work-card .view{color:#1E3A2B;font-weight:800;font-size:13px;padding:0 4px 4px;display:block}
+  .delete-btn{display:none;position:absolute;top:8px;right:8px;z-index:5;background:#D32F2F;color:#fff;border:none;padding:7px 14px;border-radius:50px;font-weight:800;font-size:12px;cursor:pointer}
+  body.admin-mode .delete-btn{display:block}
+  #adminBar{display:none;text-align:center;padding:0 4% 20px}
+  body.admin-mode #adminBar{display:block}
+  #adminBar button{border:none;padding:11px 22px;border-radius:50px;font-weight:800;cursor:pointer;margin:4px}
+  #adminBar .add-btn{background:#1E7A3A;color:#fff}
+  #adminBar .done-btn{background:#111;color:#fff}
+  #adminBar .restore-btn{background:#E8C15A;color:#111}
   .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:100;align-items:center;justify-content:center;padding:20px}
   .modal.open{display:flex}
   .modal-box{background:#fff;max-width:600px;width:100%;border-radius:16px;overflow:hidden;max-height:90vh;overflow-y:auto}
   .modal-box img,.modal-box video{width:100%;height:260px;object-fit:cover;display:block;background:#000}
   .modal-text{padding:22px}
   .modal-text h2{color:#1E3A2B;font-size:24px}
-  .modal-text p{font-size:14px;color:#555;margin:10px 0}
+  .modal-text p{font-size:14px;color:#555;margin:10px 0;white-space:pre-line}
   .modal-text b{color:#111}
   .close-btn{float:right;background:#111;color:#fff;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:18px}
   .visit-btn{display:inline-block;margin-top:10px;background:linear-gradient(#F2D67C,#D4A82A);color:#111;padding:11px 26px;border-radius:50px;font-weight:800;font-size:14px}
@@ -117,34 +125,44 @@
   <button onclick="filterWorks('sample',this)">Sample</button>
   <button onclick="filterWorks('uncompleted',this)">Uncompleted</button>
 </div>
+<div id="adminBar">
+  <button class="add-btn" onclick="openAddWork()">+ Add New Work</button>
+  <button class="restore-btn" onclick="restoreDeleted()">Restore Deleted</button>
+  <button class="done-btn" onclick="document.body.classList.remove('admin-mode')">Done</button>
+</div>
 <div class="works-wrap">
   <div class="works-grid" id="worksGrid">
-    <div class="work-card" data-type="live" onclick="openDetail('Victoria Design Fabric','E-COMMERCE • LIVE','victoria.jpg','We built a full e-commerce website for Victoria Design Fabric. Customers can see fabrics, place orders easily, and trust the brand. Since it launched, they have more orders and more customers. Features: product listing, order system, WhatsApp order, mobile friendly.','#','victoria.jpg','')">
+    <div class="work-card" data-id="wasol" data-type="live" onclick="openDetail('Wasol Chem & Organics','WEB APP • LIVE','wasol.jpg','Wasol Chem & Organics is a complete Business Management Web App built for Wasol International Investment Company Limited.\n\nIt has 2 main sections for customers:\n1. Industrial Chemical Section - for factories & businesses. Bulk chemicals, laboratory reagents, cleaning agents and safety equipment.\n2. Organic & Cosmetic Section - for natural beauty. Natural skincare, shea products, body oils and organic cosmetics.\n\nCustomers can shop over 323 items, add to cart, and checkout for Pickup or Dispatch, with order tracking.\n\nBehind the store, it also has a full business system:\n- POS System for walk-in sales at the counter\n- Admin Portal with staff PIN login\n- Stock / Inventory Control - CEO can change price and stock anytime\n- Debt Ledger to track part-payments and who is owing\n\nOne app for store, sales, stock and debt. Built to make daily business easy to manage.','#','wasol.jpg','')">
+      <div class="work-img"><span class="badge live">● LIVE</span><img src="wasol.jpg" alt="Wasol Chem & Organics"></div>
+      <h3>Wasol Chem & Organics</h3><p class="type">Web App</p>
+      <p class="detail">Shop Chemicals & Organics + POS, Stock & Debt System</p><span class="view">View Detail →</span>
+    </div>
+    <div class="work-card" data-id="victoria" data-type="live" onclick="openDetail('Victoria Design Fabric','E-COMMERCE • LIVE','victoria.jpg','We built a full e-commerce website for Victoria Design Fabric. Customers can see fabrics, place orders easily, and trust the brand. Since it launched, they have more orders and more customers. Features: product listing, order system, WhatsApp order, mobile friendly.','#','victoria.jpg','')">
       <div class="work-img"><span class="badge live">● LIVE</span><img src="victoria.jpg" alt="Victoria Design Fabric"></div>
       <h3>Victoria Design Fabric</h3><p class="type">E-commerce Store for Fabrics</p>
       <p class="detail">Full online store. Customers see fabrics and order easily. More orders and more customers since launch.</p><span class="view">View Detail →</span>
     </div>
-    <div class="work-card" data-type="live" onclick="openDetail('Obanifa','BRAND WEBSITE • LIVE','obanifaa.jpg','Brand website for OBANIFAA. Clean, professional presence that shows services, works, and how to contact us. Built to convert visitors to clients.','#','obanifaa.jpg','')">
+    <div class="work-card" data-id="obanifa" data-type="live" onclick="openDetail('Obanifa','BRAND WEBSITE • LIVE','obanifaa.jpg','Brand website for OBANIFAA. Clean, professional presence that shows services, works, and how to contact us. Built to convert visitors to clients.','#','obanifaa.jpg','')">
       <div class="work-img"><span class="badge live">● LIVE</span><img src="obanifaa.jpg" alt="Obanifa"></div>
       <h3>Obanifa</h3><p class="type">Brand Website</p>
       <p class="detail">Official brand website for OBANIFAA. Shows services, works, process and contact.</p><span class="view">View Detail →</span>
     </div>
-    <div class="work-card" data-type="live" onclick="openDetail('Adedatos Investment Company','INVESTMENT COMPANY • LIVE','excel.jpg','Website for Adedatos Investment Company. Professional company presence that builds trust for investors. Shows company services, about and contact.','#','excel.jpg','')">
+    <div class="work-card" data-id="adedatos" data-type="live" onclick="openDetail('Adedatos Investment Company','INVESTMENT COMPANY • LIVE','excel.jpg','Website for Adedatos Investment Company. Professional company presence that builds trust for investors. Shows company services, about and contact.','#','excel.jpg','')">
       <div class="work-img"><span class="badge live">● LIVE</span><img src="excel.jpg" alt="Adedatos Investment Company"></div>
       <h3>Adedatos Investment Company</h3><p class="type">Investment Company Website</p>
       <p class="detail">Professional website for an investment company. Builds trust and makes it easy to contact them.</p><span class="view">View Detail →</span>
     </div>
-    <div class="work-card" data-type="sample" onclick="openDetail('Sample - School Portal','SAMPLE • SCHOOL PORTAL','black-suit.jpg','Sample school portal designed by OBANIFAA. For schools to manage students, results, fees and announcements. This is a sample to show schools what we can build for them.','#','black-suit.jpg','')">
+    <div class="work-card" data-id="school-portal" data-type="sample" onclick="openDetail('Sample - School Portal','SAMPLE • SCHOOL PORTAL','black-suit.jpg','Sample school portal designed by OBANIFAA. For schools to manage students, results, fees and announcements. This is a sample to show schools what we can build for them.','#','black-suit.jpg','')">
       <div class="work-img"><span class="badge sample">● SAMPLE</span><img src="black-suit.jpg" alt="Sample School Portal"></div>
       <h3>Sample - School Portal</h3><p class="type">Sample Project - For Schools</p>
       <p class="detail">Sample portal for schools. Student management, results, fees. Show this to schools to get new work.</p><span class="view">View Detail →</span>
     </div>
-    <div class="work-card" data-type="uncompleted" onclick="openDetail('Uncompleted - Hotel Website','UNCOMPLETED • HOTEL','hero-white-shirt.jpg','Hotel website still in progress. Booking, rooms, gallery and contact. Will go live soon. Contact us if you want a similar hotel website.','#','hero-white-shirt.jpg','')">
+    <div class="work-card" data-id="hotel" data-type="uncompleted" onclick="openDetail('Uncompleted - Hotel Website','UNCOMPLETED • HOTEL','hero-white-shirt.jpg','Hotel website still in progress. Booking, rooms, gallery and contact. Will go live soon. Contact us if you want a similar hotel website.','#','hero-white-shirt.jpg','')">
       <div class="work-img"><span class="badge uncompleted">● UNCOMPLETED</span><img src="hero-white-shirt.jpg" alt="Hotel Website"></div>
       <h3>Uncompleted - Hotel Website</h3><p class="type">In Progress - For Hotels</p>
       <p class="detail">Hotel website in progress. Rooms, booking and gallery. Coming soon.</p><span class="view">View Detail →</span>
     </div>
-    <div class="work-card" data-type="sample" data-gallery="victoria.jpg" data-video="" onclick="openDetailFromCard(this,'Your Next Work','SAMPLE • YOUR CATEGORY','victoria.jpg','Add your detail explanation here. What did you build? Who is it for? What can it do?','#')">
+    <div class="work-card" data-id="next-work" data-type="sample" data-gallery="victoria.jpg" data-video="" onclick="openDetailFromCard(this,'Your Next Work','SAMPLE • YOUR CATEGORY','victoria.jpg','Add your detail explanation here. What did you build? Who is it for? What can it do?','#')">
       <div class="work-img"><span class="badge sample">● SAMPLE</span><img src="victoria.jpg" alt="Your Next Work"></div>
       <h3>Your Next Work - Add Here</h3><p class="type">Add Type Here</p>
       <p class="detail">Add your detail explanation here. Copy this card to add more works.</p><span class="view">View Detail →</span>
@@ -224,6 +242,46 @@ function filterWorks(type, btn){
     else { card.style.display='none'; }
   });
 }
+function addDeleteButton(card){
+  if(card.querySelector('.delete-btn')) return;
+  var btn=document.createElement('button');
+  btn.className='delete-btn'; btn.innerText='Delete';
+  btn.onclick=function(e){ e.stopPropagation(); deleteWork(card); };
+  card.appendChild(btn);
+}
+function deleteWork(card){
+  var title=card.querySelector('h3') ? card.querySelector('h3').innerText : 'this work';
+  if(!confirm('Delete "'+title+'" ?')) return;
+  if(card.dataset.savedTitle){
+    try{
+      var saved=JSON.parse(localStorage.getItem('obanifaa_works')||'[]');
+      var done=false;
+      saved=saved.filter(function(w){ if(!done && w.title===card.dataset.savedTitle){done=true;return false;} return true; });
+      localStorage.setItem('obanifaa_works',JSON.stringify(saved));
+    }catch(err){}
+  } else if(card.dataset.id){
+    try{
+      var deleted=JSON.parse(localStorage.getItem('obanifaa_deleted')||'[]');
+      if(deleted.indexOf(card.dataset.id)==-1) deleted.push(card.dataset.id);
+      localStorage.setItem('obanifaa_deleted',JSON.stringify(deleted));
+    }catch(err){}
+  }
+  card.remove();
+  alert('Deleted sir.');
+}
+function restoreDeleted(){
+  localStorage.removeItem('obanifaa_deleted');
+  alert('Deleted permanent works restored sir. Refreshing...');
+  location.reload();
+}
+function hideDeleted(){
+  try{
+    var deleted=JSON.parse(localStorage.getItem('obanifaa_deleted')||'[]');
+    document.querySelectorAll('.work-card[data-id]').forEach(function(card){
+      if(deleted.indexOf(card.dataset.id)>-1) card.remove();
+    });
+  }catch(err){}
+}
 function showGalleryMedia(items){
   var gal=document.getElementById('modalGallery');
   var label=document.getElementById('galleryLabel');
@@ -246,7 +304,7 @@ function setMainMedia(it){
 }
 function openDetail(title, type, img, detail, link, img2, video){
   var items=[{type:'image',src:img}];
-  if(img2){items.push({type:'image',src:img2});}
+  if(img2 && img2!==img){items.push({type:'image',src:img2});}
   if(video){items.push({type:'video',src:video});}
   document.getElementById('modalTitle').innerText=title;
   document.getElementById('modalType').innerText=type;
@@ -293,16 +351,13 @@ async function saveNewWork(e){
   for(var i=0;i<extraFiles.length;i++){extras.push(await fileToData(extraFiles[i]));}
   var badgeText=status=='live'?'● LIVE':status=='sample'?'● SAMPLE':'● UNCOMPLETED';
   var typeLabel=cat.toUpperCase()+' • '+status.toUpperCase();
-  var galleryList=[];
-  if(img2) galleryList.push(img2);
-  extras.forEach(function(x){galleryList.push(x);});
   var card=document.createElement('div');
   card.className='work-card';
   card.setAttribute('data-type',status);
-  card.setAttribute('data-gallery',galleryList.join('|||'));
-  card.setAttribute('data-video',video||'');
+  card.dataset.savedTitle=title;
   card.innerHTML='<div class="work-img"><span class="badge '+status+'">'+badgeText+'</span><img src="'+img1+'" alt="'+esc(title)+'"></div><h3>'+title+'</h3><p class="type">'+cat+'</p><p class="detail">'+shortD+'</p><span class="view">View Detail →</span>';
-  card.onclick=function(){openDetail(title,typeLabel,img1,fullD,link,img2,video); if(extras.length){var items=[{type:'image',src:img1}]; if(img2) items.push({type:'image',src:img2}); extras.forEach(function(x){items.push({type:'image',src:x});}); if(video) items.push({type:'video',src:video}); showGalleryMedia(items);}};
+  card.onclick=function(){openDetail(title,typeLabel,img1,fullD,link,img2,video); var items=[{type:'image',src:img1}]; if(img2) items.push({type:'image',src:img2}); extras.forEach(function(x){items.push({type:'image',src:x});}); if(video) items.push({type:'video',src:video}); showGalleryMedia(items);};
+  addDeleteButton(card);
   document.getElementById('worksGrid').prepend(card);
   try{
     var saved=JSON.parse(localStorage.getItem('obanifaa_works')||'[]');
@@ -322,16 +377,24 @@ function loadSavedWorks(){
       var card=document.createElement('div');
       card.className='work-card';
       card.setAttribute('data-type',w.status);
+      card.dataset.savedTitle=w.title;
       card.innerHTML='<div class="work-img"><span class="badge '+w.status+'">'+badgeText+'</span><img src="'+w.img1+'" alt=""></div><h3>'+w.title+'</h3><p class="type">'+w.cat+'</p><p class="detail">'+w.shortD+'</p><span class="view">View Detail →</span>';
       card.onclick=function(){openDetail(w.title,typeLabel,w.img1,w.fullD,w.link,w.img2,w.video); var items=[{type:'image',src:w.img1}]; if(w.img2) items.push({type:'image',src:w.img2}); (w.extras||[]).forEach(function(x){items.push({type:'image',src:x});}); if(w.video) items.push({type:'video',src:w.video}); showGalleryMedia(items);};
+      addDeleteButton(card);
       document.getElementById('worksGrid').prepend(card);
     });
   }catch(err){}
 }
+hideDeleted();
+document.querySelectorAll('.work-card').forEach(addDeleteButton);
 loadSavedWorks();
 document.getElementById('secretCopy').addEventListener('click', function(){
   var pin = prompt('Enter PIN:');
-  if(pin === '7800'){ openAddWork(); }
+  if(pin === '7800'){
+    document.body.classList.add('admin-mode');
+    alert('Welcome sir. Delete buttons are now showing. Scroll up to Add New Work, or click Delete on any work.');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
   else if(pin !== null){ alert('Wrong PIN'); }
 });
 </script>
