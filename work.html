@@ -233,170 +233,27 @@
   </div>
   <div class="footer-bottom"><span id="secretCopy" style="cursor:pointer;">©</span> 2026 OBANIFAA. All rights reserved. &nbsp; • &nbsp; Lagos, Nigeria &nbsp; • &nbsp; obamoment@gmail.com &nbsp; • &nbsp;2348156522504</div>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-function filterWorks(type, btn){
-  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.work-card').forEach(card=>{
-    if(type=='all' || card.dataset.type==type){ card.style.display='block'; }
-    else { card.style.display='none'; }
-  });
-}
-function addDeleteButton(card){
-  if(card.querySelector('.delete-btn')) return;
-  var btn=document.createElement('button');
-  btn.className='delete-btn'; btn.innerText='Delete';
-  btn.onclick=function(e){ e.stopPropagation(); deleteWork(card); };
-  card.appendChild(btn);
-}
-function deleteWork(card){
-  var title=card.querySelector('h3') ? card.querySelector('h3').innerText : 'this work';
-  if(!confirm('Delete "'+title+'" ?')) return;
-  if(card.dataset.savedTitle){
-    try{
-      var saved=JSON.parse(localStorage.getItem('obanifaa_works')||'[]');
-      var done=false;
-      saved=saved.filter(function(w){ if(!done && w.title===card.dataset.savedTitle){done=true;return false;} return true; });
-      localStorage.setItem('obanifaa_works',JSON.stringify(saved));
-    }catch(err){}
-  } else if(card.dataset.id){
-    try{
-      var deleted=JSON.parse(localStorage.getItem('obanifaa_deleted')||'[]');
-      if(deleted.indexOf(card.dataset.id)==-1) deleted.push(card.dataset.id);
-      localStorage.setItem('obanifaa_deleted',JSON.stringify(deleted));
-    }catch(err){}
-  }
-  card.remove();
-  alert('Deleted sir.');
-}
-function restoreDeleted(){
-  localStorage.removeItem('obanifaa_deleted');
-  alert('Deleted permanent works restored sir. Refreshing...');
-  location.reload();
-}
-function hideDeleted(){
-  try{
-    var deleted=JSON.parse(localStorage.getItem('obanifaa_deleted')||'[]');
-    document.querySelectorAll('.work-card[data-id]').forEach(function(card){
-      if(deleted.indexOf(card.dataset.id)>-1) card.remove();
-    });
-  }catch(err){}
-}
-function showGalleryMedia(items){
-  var gal=document.getElementById('modalGallery');
-  var label=document.getElementById('galleryLabel');
-  gal.innerHTML='';
-  if(!items || items.length==0){label.style.display='none';return;}
-  if(items.length>1){label.style.display='block';}
-  items.forEach(function(it,i){
-    var el;
-    if(it.type=='video'){el=document.createElement('video');el.src=it.src;el.controls=true;el.muted=true;el.onclick=function(){setMainMedia(it);markActive(i);}}
-    else{el=document.createElement('img');el.src=it.src;el.onclick=function(){setMainMedia(it);markActive(i);}}
-    if(i==0){el.classList.add('active');}
-    gal.appendChild(el);
-  });
-  function markActive(idx){Array.from(gal.children).forEach(function(c,j){c.classList.toggle('active',j==idx);});}
-}
-function setMainMedia(it){
-  var wrap=document.getElementById('modalMedia');
-  if(it.type=='video'){wrap.innerHTML='<video src="'+it.src+'" controls autoplay muted loop style="width:100%;height:260px;object-fit:cover;display:block;background:#000"></video>';}
-  else{wrap.innerHTML='<img src="'+it.src+'" style="width:100%;height:260px;object-fit:cover;display:block">';}
-}
-function openDetail(title, type, img, detail, link, img2, video){
-  var items=[{type:'image',src:img}];
-  if(img2 && img2!==img){items.push({type:'image',src:img2});}
-  if(video){items.push({type:'video',src:video});}
-  document.getElementById('modalTitle').innerText=title;
-  document.getElementById('modalType').innerText=type;
-  document.getElementById('modalDetail').innerText=detail;
-  document.getElementById('modalLink').href=link||'#';
-  setMainMedia(items[0]);
-  showGalleryMedia(items);
-  document.getElementById('modal').classList.add('open');
-}
-function openDetailFromCard(card,title,type,img,detail,link){
-  var gallery=(card.getAttribute('data-gallery')||'').split(',').map(function(s){return s.trim();}).filter(function(s){return s;});
-  var video=card.getAttribute('data-video')||'';
-  var items=[{type:'image',src:img}];
-  gallery.forEach(function(g){items.push({type:'image',src:g});});
-  if(video){items.push({type:'video',src:video});}
-  document.getElementById('modalTitle').innerText=title;
-  document.getElementById('modalType').innerText=type;
-  document.getElementById('modalDetail').innerText=detail;
-  document.getElementById('modalLink').href=link||'#';
-  setMainMedia(items[0]);
-  showGalleryMedia(items);
-  document.getElementById('modal').classList.add('open');
-}
+const sb = supabase.createClient('https://oyglavbwnheglpcmpmnv.supabase.co','sb_publishable_t-jD5pR4i6Eq60DeR46x-w_3nIT4kMr');
+function filterWorks(type,btn){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.work-card').forEach(card=>{card.style.display=(type=='all'||card.dataset.type==type)?'block':'none';});}
+function addDeleteButton(card){if(card.querySelector('.delete-btn'))return;var btn=document.createElement('button');btn.className='delete-btn';btn.innerText='Delete';btn.onclick=function(e){e.stopPropagation();deleteWork(card);};card.appendChild(btn);}
+async function deleteWork(card){var title=card.querySelector('h3')?card.querySelector('h3').innerText:'this work';if(!confirm('Delete "'+title+'" for everybody?'))return;if(card.dataset.supabaseId){const{error}=await sb.from('works').delete().eq('id',card.dataset.supabaseId);if(error){alert('Delete failed: '+error.message);return;}}else if(card.dataset.id){const{error}=await sb.from('works').insert({title:card.dataset.id,category:'__deleted__',status:'deleted'});if(error){alert('Delete failed: '+error.message);return;}}card.remove();alert('Deleted sir. It is gone for all visitors.');}
+async function restoreDeleted(){const{error}=await sb.from('works').delete().eq('category','__deleted__');if(error){alert(error.message);return;}alert('Restored sir. Refreshing...');location.reload();}
+function showGalleryMedia(items){var gal=document.getElementById('modalGallery');var label=document.getElementById('galleryLabel');gal.innerHTML='';if(!items||items.length==0){label.style.display='none';return;}label.style.display=items.length>1?'block':'none';items.forEach(function(it,i){var el=document.createElement(it.type=='video'?'video':'img');el.src=it.src;if(it.type=='video'){el.controls=true;el.muted=true;}el.onclick=function(){setMainMedia(it);Array.from(gal.children).forEach(function(c,j){c.classList.toggle('active',j==i);});};if(i==0)el.classList.add('active');gal.appendChild(el);});}
+function setMainMedia(it){document.getElementById('modalMedia').innerHTML=it.type=='video'?'<video src="'+it.src+'" controls autoplay muted loop style="width:100%;height:260px;object-fit:cover;display:block;background:#000"></video>':'<img src="'+it.src+'" style="width:100%;height:260px;object-fit:cover;display:block">';}
+function openDetail(title,type,img,detail,link,img2,video,extras){var items=[{type:'image',src:img}];if(img2&&img2!==img)items.push({type:'image',src:img2});(extras||[]).forEach(function(x){items.push({type:'image',src:x});});if(video)items.push({type:'video',src:video});document.getElementById('modalTitle').innerText=title;document.getElementById('modalType').innerText=type;document.getElementById('modalDetail').innerText=detail;document.getElementById('modalLink').href=link||'#';setMainMedia(items[0]);showGalleryMedia(items);document.getElementById('modal').classList.add('open');}
+function openDetailFromCard(card,title,type,img,detail,link){var gallery=(card.getAttribute('data-gallery')||'').split(',').map(s=>s.trim()).filter(Boolean);openDetail(title,type,img,detail,link,'',card.getAttribute('data-video')||'',gallery);}
 function closeDetail(){document.getElementById('modal').classList.remove('open');}
 function openAddWork(){document.getElementById('addModal').classList.add('open');}
 function closeAddWork(){document.getElementById('addModal').classList.remove('open');}
-function fileToData(file){return new Promise(function(res){if(!file){res('');return;}var r=new FileReader();r.onload=function(){res(r.result);};r.readAsDataURL(file);});}
-function esc(s){return (s||'').replace(/'/g,"\\'").replace(/"/g,'&quot;');}
-async function saveNewWork(e){
-  e.preventDefault();
-  var title=document.getElementById('awTitle').value;
-  var cat=document.getElementById('awCategory').value;
-  var status=document.getElementById('awStatus').value;
-  var shortD=document.getElementById('awShort').value||'New work by OBANIFAA.';
-  var fullD=document.getElementById('awFull').value||shortD;
-  var link=document.getElementById('awLink').value||'#';
-  var img1File=document.getElementById('awImg1').files[0];
-  if(!img1File){alert('Please pick Image 1 sir');return;}
-  var img1=await fileToData(img1File);
-  var img2=await fileToData(document.getElementById('awImg2').files[0]);
-  var video=await fileToData(document.getElementById('awVideo').files[0]);
-  var extraFiles=Array.from(document.getElementById('awExtra').files);
-  var extras=[];
-  for(var i=0;i<extraFiles.length;i++){extras.push(await fileToData(extraFiles[i]));}
-  var badgeText=status=='live'?'● LIVE':status=='sample'?'● SAMPLE':'● UNCOMPLETED';
-  var typeLabel=cat.toUpperCase()+' • '+status.toUpperCase();
-  var card=document.createElement('div');
-  card.className='work-card';
-  card.setAttribute('data-type',status);
-  card.dataset.savedTitle=title;
-  card.innerHTML='<div class="work-img"><span class="badge '+status+'">'+badgeText+'</span><img src="'+img1+'" alt="'+esc(title)+'"></div><h3>'+title+'</h3><p class="type">'+cat+'</p><p class="detail">'+shortD+'</p><span class="view">View Detail →</span>';
-  card.onclick=function(){openDetail(title,typeLabel,img1,fullD,link,img2,video); var items=[{type:'image',src:img1}]; if(img2) items.push({type:'image',src:img2}); extras.forEach(function(x){items.push({type:'image',src:x});}); if(video) items.push({type:'video',src:video}); showGalleryMedia(items);};
-  addDeleteButton(card);
-  document.getElementById('worksGrid').prepend(card);
-  try{
-    var saved=JSON.parse(localStorage.getItem('obanifaa_works')||'[]');
-    saved.unshift({title:title,cat:cat,status:status,shortD:shortD,fullD:fullD,link:link,img1:img1,img2:img2,video:video,extras:extras});
-    localStorage.setItem('obanifaa_works',JSON.stringify(saved));
-  }catch(err){}
-  closeAddWork();
-  e.target.reset();
-  alert('Work added sir! It will show for visitors on this phone/browser.');
-}
-function loadSavedWorks(){
-  try{
-    var saved=JSON.parse(localStorage.getItem('obanifaa_works')||'[]');
-    saved.reverse().forEach(function(w){
-      var badgeText=w.status=='live'?'● LIVE':w.status=='sample'?'● SAMPLE':'● UNCOMPLETED';
-      var typeLabel=w.cat.toUpperCase()+' • '+w.status.toUpperCase();
-      var card=document.createElement('div');
-      card.className='work-card';
-      card.setAttribute('data-type',w.status);
-      card.dataset.savedTitle=w.title;
-      card.innerHTML='<div class="work-img"><span class="badge '+w.status+'">'+badgeText+'</span><img src="'+w.img1+'" alt=""></div><h3>'+w.title+'</h3><p class="type">'+w.cat+'</p><p class="detail">'+w.shortD+'</p><span class="view">View Detail →</span>';
-      card.onclick=function(){openDetail(w.title,typeLabel,w.img1,w.fullD,w.link,w.img2,w.video); var items=[{type:'image',src:w.img1}]; if(w.img2) items.push({type:'image',src:w.img2}); (w.extras||[]).forEach(function(x){items.push({type:'image',src:x});}); if(w.video) items.push({type:'video',src:w.video}); showGalleryMedia(items);};
-      addDeleteButton(card);
-      document.getElementById('worksGrid').prepend(card);
-    });
-  }catch(err){}
-}
-hideDeleted();
-document.querySelectorAll('.work-card').forEach(addDeleteButton);
-loadSavedWorks();
-document.getElementById('secretCopy').addEventListener('click', function(){
-  var pin = prompt('Enter PIN:');
-  if(pin === '7800'){
-    document.body.classList.add('admin-mode');
-    alert('Welcome sir. Delete buttons are now showing. Scroll up to Add New Work, or click Delete on any work.');
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
-  else if(pin !== null){ alert('Wrong PIN'); }
-});
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+async function uploadFile(file){if(!file)return'';var path=Date.now()+'-'+Math.random().toString(36).slice(2)+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const{error}=await sb.storage.from('works-images').upload(path,file);if(error)throw error;return sb.storage.from('works-images').getPublicUrl(path).data.publicUrl;}
+async function saveNewWork(e){e.preventDefault();var btn=e.target.querySelector('.save-btn');btn.innerText='Uploading sir, wait...';btn.disabled=true;try{var img1File=document.getElementById('awImg1').files[0];if(!img1File){alert('Please pick Image 1 sir');btn.innerText='Add This Work →';btn.disabled=false;return;}var img1=await uploadFile(img1File);var img2=await uploadFile(document.getElementById('awImg2').files[0]);var video=await uploadFile(document.getElementById('awVideo').files[0]);var extras=[];for(var f of document.getElementById('awExtra').files){extras.push(await uploadFile(f));}var shortD=document.getElementById('awShort').value||'New work by OBANIFAA.';const{error}=await sb.from('works').insert({title:document.getElementById('awTitle').value,category:document.getElementById('awCategory').value,status:document.getElementById('awStatus').value,short_detail:shortD,full_detail:document.getElementById('awFull').value||shortD,live_link:document.getElementById('awLink').value||'#',image_url:img1,image2_url:img2,video_url:video,extra_urls:extras});if(error)throw error;alert('Work added sir! Now all visitors will see it.');location.reload();}catch(err){alert('Failed sir: '+err.message);btn.innerText='Add This Work →';btn.disabled=false;}}
+function makeCard(w){var badgeText=w.status=='live'?'● LIVE':w.status=='sample'?'● SAMPLE':'● UNCOMPLETED';var card=document.createElement('div');card.className='work-card';card.setAttribute('data-type',w.status);card.dataset.supabaseId=w.id;card.innerHTML='<div class="work-img"><span class="badge '+w.status+'">'+badgeText+'</span><img src="'+esc(w.image_url)+'" alt=""></div><h3>'+esc(w.title)+'</h3><p class="type">'+esc(w.category)+'</p><p class="detail">'+esc(w.short_detail)+'</p><span class="view">View Detail →</span>';card.onclick=function(){openDetail(w.title,(w.category||'').toUpperCase()+' • '+(w.status||'').toUpperCase(),w.image_url,w.full_detail,w.live_link,w.image2_url,w.video_url,w.extra_urls||[]);};addDeleteButton(card);return card;}
+async function loadWorks(){document.querySelectorAll('.work-card').forEach(addDeleteButton);const{data,error}=await sb.from('works').select('*').order('created_at',{ascending:false});if(error){console.log(error);return;}var deletedIds=data.filter(w=>w.category=='__deleted__').map(w=>w.title);document.querySelectorAll('.work-card[data-id]').forEach(function(card){if(deletedIds.indexOf(card.dataset.id)>-1)card.remove();});var grid=document.getElementById('worksGrid');data.filter(w=>w.category!='__deleted__').reverse().forEach(function(w){grid.prepend(makeCard(w));});}
+loadWorks();
+document.getElementById('secretCopy').addEventListener('click',function(){var pin=prompt('Enter PIN:');if(pin==='7800'){document.body.classList.add('admin-mode');alert('Welcome sir. Delete buttons are now showing. Scroll up to Add New Work, or click Delete on any work.');window.scrollTo({top:0,behavior:'smooth'});}else if(pin!==null){alert('Wrong PIN');}});
 </script>
 </body>
 </html>
